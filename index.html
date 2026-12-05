@@ -26,20 +26,20 @@
 
 
 :root{
-  --beige:#EADFCB;
-  --beige-2:#DFD0B4;
-  --card:#F4ECDD;
-  --line:#C9B896;
-  --ink:#3A3126;
-  --muted:#6E6150;
-  --sage:#6F7F5B;
-  --sage-l:#8A9B75;
-  --sage-d:#55633F;
-  --rose:#D9A7A0;
-  --rose-2:#E9C6BF;
-  --rose-d:#BA847C;
-  --gold:#B8924A;
-  --gold-l:#D8B56C;
+  --beige:#F7F4F0;
+  --beige-2:#EDE7F2;
+  --card:#FCFBF9;
+  --line:#D6C9E2;
+  --ink:#2E213B;
+  --muted:#6A5B7A;
+  --sage:#7B589C;
+  --sage-l:#9A7AB8;
+  --sage-d:#593878;
+  --rose:#9E76BF;
+  --rose-2:#CDB7E2;
+  --rose-d:#6B448D;
+  --gold:#B69459;
+  --gold-l:#D8BD87;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;
   --sans:"Jost","Helvetica Neue",Arial,sans-serif;
   color-scheme:light;
@@ -111,8 +111,8 @@ html[lang="ar"] .env-hint{
 /* Subtle paper grain texture overlay */
 .paper-grain{
   position:fixed;inset:0;pointer-events:none;z-index:35;opacity:.045;
-  background-image:radial-gradient(rgba(58,49,38,.5) .6px,transparent .6px),
-                   radial-gradient(rgba(184,146,74,.35) .6px,transparent .6px);
+  background-image:radial-gradient(rgba(46,33,59,.48) .6px,transparent .6px),
+                   radial-gradient(rgba(158,118,191,.35) .6px,transparent .6px);
   background-size:22px 22px, 31px 31px;
   background-position:0 0, 11px 14px;
 }
@@ -120,8 +120,8 @@ html[lang="ar"] .env-hint{
 /* Scroll Progress Bar */
 .progress-bar{
   position:fixed;top:0;left:0;height:3px;width:0%;z-index:65;
-  background:linear-gradient(90deg,var(--gold),var(--gold-l),var(--rose));
-  box-shadow:0 0 8px rgba(184,146,74,.45);
+  background:linear-gradient(90deg,var(--sage-d),var(--rose),var(--gold-l));
+  box-shadow:0 0 8px rgba(123,88,156,.4);
   transition:width .08s linear;
 }
 
@@ -141,12 +141,12 @@ html[lang="ar"] .env-hint{
   inset-inline-end:.95rem;
   z-index:60;
   display:flex;gap:2px;padding:4px;
-  background:rgba(244,236,221,.9);
+  background:rgba(252,251,249,.92);
   backdrop-filter:blur(10px);
   -webkit-backdrop-filter:blur(10px);
   border:1px solid var(--line);
   border-radius:999px;
-  box-shadow:0 6px 20px rgba(58,49,38,.08);
+  box-shadow:0 6px 20px rgba(46,33,59,.08);
   direction:ltr;
 }
 .lang button{
@@ -156,7 +156,7 @@ html[lang="ar"] .env-hint{
   transition:background .25s,color .25s,transform .2s;
 }
 .lang button:hover{transform:translateY(-1px)}
-.lang button[aria-pressed="true"]{background:var(--sage-d);color:#F4ECDD}
+.lang button[aria-pressed="true"]{background:var(--sage-d);color:#FCFBF9}
 .lang button:focus-visible,
 .scroll:focus-visible,
 .btn:focus-visible,
@@ -180,18 +180,18 @@ html[lang="ar"] .env-hint{
 .cover.opened{pointer-events:none}
 .cover-door{
   position:absolute;top:0;bottom:0;width:50.2%;
-  background:radial-gradient(circle at 50% 45%,#F5EDE0 0%,var(--beige) 62%,var(--beige-2) 100%);
+  background:radial-gradient(circle at 50% 45%,#FDFCFA 0%,var(--beige) 62%,var(--beige-2) 100%);
   transition:transform 1.25s cubic-bezier(.77,0,.175,1),opacity 1s ease .35s;
   will-change:transform;
   overflow:hidden;
 }
 .cover-door.left{
-  left:0;border-right:1px solid rgba(184,146,74,.35);
-  box-shadow:inset -12px 0 30px rgba(58,49,38,.06);
+  left:0;border-right:1px solid rgba(158,118,191,.32);
+  box-shadow:inset -12px 0 30px rgba(46,33,59,.06);
 }
 .cover-door.right{
-  right:0;border-left:1px solid rgba(184,146,74,.35);
-  box-shadow:inset 12px 0 30px rgba(58,49,38,.06);
+  right:0;border-left:1px solid rgba(158,118,191,.32);
+  box-shadow:inset 12px 0 30px rgba(46,33,59,.06);
 }
 .cover.opened .cover-door.left{transform:translateX(-102%);opacity:0}
 .cover.opened .cover-door.right{transform:translateX(102%);opacity:0}
@@ -206,14 +206,14 @@ html[lang="ar"] .env-hint{
 /* Filigree inner frame on the cover */
 .cover-frame{
   position:absolute;inset:clamp(14px,3.5vw,32px);
-  border:1px solid rgba(184,146,74,.45);
+  border:1px solid rgba(182,148,89,.45);
   border-radius:14px;
   pointer-events:none;z-index:51;
   transition:opacity .65s ease,transform .85s ease;
 }
 .cover-frame::before{
   content:"";position:absolute;inset:6px;
-  border:1px solid rgba(184,146,74,.25);
+  border:1px solid rgba(158,118,191,.28);
   border-radius:10px;
 }
 .cover.opened .cover-frame{opacity:0;transform:scale(1.04)}
@@ -253,7 +253,7 @@ html[lang="ar"] .env-hint{
 .seal-btn:active .seal-wrap{transform:scale(.97)}
 .seal-pulse{
   position:absolute;inset:24px;border-radius:50%;
-  border:1.5px solid var(--gold-l);
+  border:1.5px solid var(--rose-2);
   animation:sealPulse 2.8s ease-out infinite;
   pointer-events:none;
 }
@@ -267,7 +267,7 @@ html[lang="ar"] .env-hint{
 /* Layered Blooming Flower Bud SVG */
 .bud-svg{
   width:100%;height:100%;overflow:visible;
-  filter:drop-shadow(0 12px 22px rgba(58,49,38,.14));
+  filter:drop-shadow(0 12px 22px rgba(46,33,59,.16));
   animation:budFloat 4.2s ease-in-out infinite;
 }
 .cover.blooming .bud-svg{animation:none}
@@ -335,12 +335,12 @@ html[lang="ar"] .env-hint{
   display:inline-flex;align-items:center;gap:.5rem;
   padding:.55rem 1.35rem;border-radius:999px;
   border:1px solid var(--gold);
-  background:rgba(244,236,221,.85);
+  background:rgba(252,251,249,.9);
   color:var(--sage-d);font-size:.92rem;font-weight:400;letter-spacing:.04em;
-  box-shadow:0 4px 14px rgba(58,49,38,.06);
+  box-shadow:0 4px 14px rgba(46,33,59,.07);
   transition:background .25s,color .25s,border-color .25s,opacity .35s ease,transform .35s ease;
 }
-.seal-btn:hover .seal-cta{background:var(--sage-d);color:#F4ECDD;border-color:var(--sage-d)}
+.seal-btn:hover .seal-cta{background:var(--sage-d);color:#FCFBF9;border-color:var(--sage-d)}
 .cover.blooming .seal-cta{opacity:0;transform:translateY(8px)}
 
 /* ==========================================================================
@@ -351,7 +351,7 @@ html[lang="ar"] .env-hint{
   display:flex;flex-direction:column;align-items:center;justify-content:center;
   text-align:center;
   padding:4.2rem 1rem 5.4rem;
-  background:radial-gradient(ellipse at 50% 38%,#F5EDE0 0%,var(--beige) 56%,var(--beige-2) 100%);
+  background:radial-gradient(ellipse at 50% 38%,#FDFCFA 0%,var(--beige) 56%,var(--beige-2) 100%);
   position:relative;overflow:hidden;
   --sy:0; --mx:0; --my:0;
 }
@@ -366,24 +366,24 @@ html[lang="ar"] .env-hint{
   transform-origin:15% 15%;
   animation:sway 8.5s ease-in-out infinite alternate;
 }
-/* Main Sculpted Rose Bouquets (Top-Left & Bottom-Right diagonal balance — zero mid-edge collision) */
+/* Main Sculpted Rose Bouquets (Top-Left & Bottom-Right diagonal balance) */
 .fl.bouquet-tl{
   top:-1.4rem;left:-1.6rem;
-  width:clamp(170px, 27vw, 350px);
+  width:clamp(155px, 27vw, 350px);
   transform:translate3d(calc(var(--mx) * -10px), calc(var(--sy) * .16px + var(--my) * -8px), 0);
 }
 .fl.bouquet-br{
   bottom:-1.4rem;right:-1.6rem;
-  width:clamp(170px, 27vw, 350px);
+  width:clamp(155px, 27vw, 350px);
   transform:translate3d(calc(var(--mx) * 10px), calc(var(--sy) * -.12px + var(--my) * 8px), 0);
 }
 .fl.bouquet-br .fl-flip{transform:rotate(180deg)}
 .fl.bouquet-br svg{animation-delay:-3.8s}
 
-/* Airy Fine-Line Gold & Eucalyptus Tendrils (Top-Right & Bottom-Left) */
+/* Airy Fine-Line Gold & Violet Tendrils (Top-Right & Bottom-Left) */
 .fl.tendril-tr{
   top:-.5rem;right:-.8rem;
-  width:clamp(130px, 20vw, 250px);
+  width:clamp(120px, 20vw, 250px);
   opacity:.82;
   transform:translate3d(calc(var(--mx) * 8px), calc(var(--sy) * .12px + var(--my) * -6px), 0);
 }
@@ -392,7 +392,7 @@ html[lang="ar"] .env-hint{
 
 .fl.tendril-bl{
   bottom:-.5rem;left:-.8rem;
-  width:clamp(130px, 20vw, 250px);
+  width:clamp(120px, 20vw, 250px);
   opacity:.82;
   transform:translate3d(calc(var(--mx) * -8px), calc(var(--sy) * -.1px + var(--my) * 6px), 0);
 }
@@ -441,14 +441,14 @@ body.ready .arch-draw-2{stroke-dashoffset:0}
   width:clamp(44px, min(11vw, 7svh), 58px);
   height:clamp(44px, min(11vw, 7svh), 58px);
   border-radius:50%;
-  border:1px solid rgba(184,146,74,.45);
-  background:rgba(244,236,221,.84);
+  border:1px solid rgba(182,148,89,.45);
+  background:rgba(252,251,249,.9);
   padding:7px;cursor:pointer;
   display:grid;place-items:center;
-  box-shadow:0 4px 14px rgba(58,49,38,.07);
+  box-shadow:0 4px 14px rgba(46,33,59,.07);
   transition:transform .35s cubic-bezier(.2,.9,.3,1.25),box-shadow .3s;
 }
-.crest-btn:hover{transform:scale(1.1) rotate(12deg);box-shadow:0 8px 20px rgba(184,146,74,.25)}
+.crest-btn:hover{transform:scale(1.1) rotate(12deg);box-shadow:0 8px 20px rgba(123,88,156,.25)}
 .crest-btn svg{width:100%;height:100%;display:block}
 
 .hero .small{
@@ -461,7 +461,7 @@ body.ready .arch-draw-2{stroke-dashoffset:0}
   font-size:clamp(2rem, min(8.2vw, 6.2svh), 3.65rem);
   line-height:1.08;margin:0;
   max-width:100%;
-  background:linear-gradient(105deg,var(--ink) 20%,var(--gold) 48%,var(--ink) 76%);
+  background:linear-gradient(105deg,var(--ink) 18%,var(--sage) 48%,var(--gold) 62%,var(--ink) 82%);
   background-size:220% auto;
   -webkit-background-clip:text;
   background-clip:text;
@@ -576,9 +576,9 @@ section.block{
   left:0;right:0;bottom:0;
   height:clamp(255px, 60vw, 315px);
   border-radius:16px;
-  background:linear-gradient(160deg,#E6D7BC 0%,#D8C4A3 100%);
+  background:linear-gradient(160deg,#EFEAF5 0%,#DFD3EB 100%);
   border:1px solid var(--line);
-  box-shadow:0 22px 48px rgba(58,49,38,.13);
+  box-shadow:0 22px 48px rgba(46,33,59,.13);
   overflow:hidden;
   z-index:1;
   transition:opacity .75s ease,transform .85s cubic-bezier(.22,1,.36,1);
@@ -586,8 +586,8 @@ section.block{
 .env-liner{
   position:absolute;inset:8px;
   border-radius:11px;
-  background:radial-gradient(circle at 50% 45%,#F7EFE2 0%,#ECDFC8 100%);
-  border:1px solid rgba(184,146,74,.38);
+  background:radial-gradient(circle at 50% 45%,#FDFCFA 0%,#F2ECF7 100%);
+  border:1px solid rgba(158,118,191,.35);
   overflow:hidden;
 }
 .env-liner svg{width:100%;height:100%;display:block;opacity:.62}
@@ -607,7 +607,7 @@ section.block{
   transform:rotateX(0deg);
   transition:transform .72s cubic-bezier(.4, 0, .2, 1),opacity .55s ease;
   pointer-events:none;
-  filter:drop-shadow(0 8px 14px rgba(58,49,38,.12));
+  filter:drop-shadow(0 8px 14px rgba(46,33,59,.12));
 }
 .env-flap-top svg{width:100%;height:100%;display:block}
 .env-stage:not(.is-opening) .envelope:hover .env-flap-top{
@@ -615,7 +615,7 @@ section.block{
 }
 .env-stage.is-opening .env-flap-top{
   transform:rotateX(176deg);
-  filter:drop-shadow(0 -4px 10px rgba(58,49,38,.08));
+  filter:drop-shadow(0 -4px 10px rgba(46,33,59,.08));
 }
 .env-stage.is-rising .env-flap-top{z-index:2}
 .env-stage.is-extracted .env-flap-top{
@@ -655,7 +655,7 @@ section.block{
   opacity:1;
 }
 
-/* Front folded pocket (left, right & bottom flaps + embossed wax seal) */
+/* Front folded pocket (left, right & bottom flaps) */
 .env-pocket{
   position:absolute;
   left:0;right:0;bottom:0;
@@ -699,12 +699,12 @@ section.block{
 }
 .env-seal-pulse{
   position:absolute;inset:-6px;border-radius:50%;
-  border:1.5px solid var(--gold-l);
+  border:1.5px solid var(--rose-2);
   animation:sealPulse 2.6s ease-out infinite;
 }
 .env-seal-svg{
   width:100%;height:100%;display:block;
-  filter:drop-shadow(0 8px 16px rgba(58,49,38,.22));
+  filter:drop-shadow(0 8px 16px rgba(46,33,59,.24));
 }
 .env-sub{
   font-family:var(--serif);font-style:italic;
@@ -715,13 +715,13 @@ section.block{
   display:inline-flex;align-items:center;gap:.45rem;
   padding:.48rem 1.2rem;border-radius:999px;
   border:1px solid var(--gold);
-  background:rgba(244,236,221,.92);
+  background:rgba(252,251,249,.94);
   color:var(--ink);font-size:.86rem;font-weight:400;letter-spacing:.03em;
-  box-shadow:0 6px 18px rgba(58,49,38,.09);
+  box-shadow:0 6px 18px rgba(46,33,59,.09);
   transition:background .25s,color .25s,border-color .25s;
 }
 .env-stage:not(.is-opening) .envelope:hover .env-hint{
-  background:var(--sage-d);color:#F4ECDD;border-color:var(--sage-d);
+  background:var(--sage-d);color:#FCFBF9;border-color:var(--sage-d);
 }
 
 /* Staggered reveal of the Bride & Groom card content as the letter emerges */
@@ -740,11 +740,11 @@ section.block{
 /* Framed Invitation Card */
 .invite-card{
   position:relative;z-index:1;
-  background:linear-gradient(175deg,#F8F2E6 0%,var(--card) 58%,#EFE4D0 100%);
+  background:linear-gradient(175deg,#FFFFFF 0%,var(--card) 58%,#F3EEF7 100%);
   border:1px solid var(--line);
   border-radius:20px;
   padding:clamp(2.3rem, 6vw, 3.6rem) clamp(1.4rem, 5vw, 3rem);
-  box-shadow:0 20px 50px rgba(58,49,38,.09),inset 0 0 0 6px rgba(244,236,221,.7);
+  box-shadow:0 20px 50px rgba(46,33,59,.09),inset 0 0 0 6px rgba(252,251,249,.8);
 }
 .corner-orn{
   position:absolute;width:44px;height:44px;pointer-events:none;opacity:.85;
@@ -804,8 +804,8 @@ h2{
    -------------------------------------------------------------------------- */
 section.date-stage{
   --light-x:50%;
-  background:radial-gradient(ellipse at 50% 18%,#E7DBC5 0%,#D8C5A3 56%,#CBB38B 100%);
-  box-shadow:inset 0 22px 54px rgba(58,49,38,.13),inset 0 -22px 46px rgba(58,49,38,.11);
+  background:radial-gradient(ellipse at 50% 18%,#EFE9F6 0%,#DFD2EC 56%,#CEBBE2 100%);
+  box-shadow:inset 0 22px 54px rgba(46,33,59,.13),inset 0 -22px 46px rgba(46,33,59,.11);
   padding-top:clamp(12.2rem, 27vw, 15.2rem);
   padding-bottom:clamp(4.4rem, 9vw, 6.4rem);
 }
@@ -816,9 +816,9 @@ section.date-stage{
   position:absolute;inset:0;pointer-events:none;z-index:1;
   background:radial-gradient(
     ellipse 54% 64% at var(--light-x) 44%,
-    rgba(255,246,214,.56) 0%,
-    rgba(246,217,148,.22) 38%,
-    rgba(216,181,108,0) 76%
+    rgba(255,250,230,.66) 0%,
+    rgba(246,222,164,.26) 38%,
+    rgba(216,189,135,0) 76%
   );
   transition:opacity .3s ease;
 }
@@ -858,7 +858,7 @@ section.date-stage{
 .lamp-svg{
   width:clamp(108px, 24vw, 134px);
   height:auto;display:block;overflow:visible;
-  filter:drop-shadow(0 12px 18px rgba(58,49,38,.18));
+  filter:drop-shadow(0 12px 18px rgba(46,33,59,.2));
 }
 .lamp-flame{
   transform-box:fill-box;transform-origin:50% 80%;
@@ -900,7 +900,7 @@ section.date-stage{
   font-size:clamp(1.9rem,5.8vw,3rem);
   margin:0;line-height:1.3;color:var(--ink);
   position:relative;z-index:2;
-  text-shadow:0 1px 14px rgba(255,248,224,.55);
+  text-shadow:0 1px 14px rgba(255,252,240,.6);
 }
 .time{
   color:var(--muted);margin:.45rem auto 2rem;
@@ -909,9 +909,11 @@ section.date-stage{
 }
 .countdown-grid{
   display:grid;
-  grid-template-columns:repeat(4, minmax(66px, 108px));
+  grid-template-columns:repeat(4, minmax(0, 108px));
   justify-content:center;
-  gap:clamp(.55rem, 2.2vw, 1.1rem);
+  gap:clamp(.45rem, 2.2vw, 1.1rem);
+  width:100%;
+  max-width:480px;
   margin:0 auto;
   position:relative;z-index:2;
 }
@@ -920,16 +922,16 @@ section.date-stage{
   position:relative;overflow:hidden;
   background:linear-gradient(
     180deg,
-    rgba(255,250,236, calc(.82 + var(--lit) * .18)) 0%,
-    rgba(244,236,221, .92) 100%
+    rgba(255,254,252, calc(.86 + var(--lit) * .14)) 0%,
+    rgba(249,246,252, .94) 100%
   );
-  border:1px solid rgba(184,146,74, calc(.36 + var(--lit) * .58));
+  border:1px solid rgba(158,118,191, calc(.36 + var(--lit) * .56));
   border-radius:16px;
-  padding:clamp(.8rem, 2.4vw, 1.15rem) .45rem;
+  padding:clamp(.8rem, 2.4vw, 1.15rem) .35rem;
   box-shadow:
-    0 8px 22px rgba(58,49,38,.08),
-    0 0 calc(8px + var(--lit) * 24px) rgba(255,226,144, calc(var(--lit) * .52)),
-    inset 0 1px 0 rgba(255,252,240, calc(.45 + var(--lit) * .55));
+    0 8px 22px rgba(46,33,59,.09),
+    0 0 calc(8px + var(--lit) * 24px) rgba(255,230,158, calc(var(--lit) * .56)),
+    inset 0 1px 0 rgba(255,254,250, calc(.55 + var(--lit) * .45));
   display:flex;flex-direction:column;align-items:center;gap:.2rem;
   transform:translateY(calc(var(--lit) * -2.5px));
   transition:border-color .15s linear;
@@ -947,7 +949,7 @@ section.date-stage{
 .cd-num{
   position:relative;z-index:1;
   font-family:var(--serif);font-weight:500;
-  font-size:clamp(1.75rem, 5.5vw, 2.55rem);
+  font-size:clamp(1.65rem, 5.5vw, 2.55rem);
   line-height:1.05;color:var(--sage-d);
   font-variant-numeric:tabular-nums;
   text-shadow:0 0 calc(var(--lit) * 14px) rgba(216,181,108, calc(var(--lit) * .6));
@@ -956,7 +958,7 @@ section.date-stage{
 .cd-num.pop{transform:scale(1.16);color:var(--gold)}
 .cd-lbl{
   position:relative;z-index:1;
-  font-size:clamp(.72rem, 2vw, .84rem);
+  font-size:clamp(.68rem, 2vw, .84rem);
   color:var(--muted);letter-spacing:.05em;text-transform:uppercase;
 }
 .count-msg{
@@ -976,21 +978,21 @@ section.date-stage{
 .btn{
   display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
   padding:.88rem 1.75rem;
-  background:var(--sage-d);color:#F4ECDD;
+  background:var(--sage-d);color:#FCFBF9;
   border:1px solid var(--sage-d);
   text-decoration:none;font-family:var(--sans);font-weight:400;font-size:.98rem;
   border-radius:999px;cursor:pointer;
-  box-shadow:0 8px 20px rgba(85,99,63,.18);
+  box-shadow:0 8px 20px rgba(89,56,120,.2);
   transition:background .25s,color .25s,transform .25s,box-shadow .25s;
 }
 .btn svg{width:18px;height:18px;flex:none}
-.btn:hover{background:var(--sage);border-color:var(--sage);transform:translateY(-2px);box-shadow:0 12px 24px rgba(85,99,63,.24)}
+.btn:hover{background:var(--sage);border-color:var(--sage);transform:translateY(-2px);box-shadow:0 12px 24px rgba(89,56,120,.26)}
 .btn-outline{
   background:transparent;color:var(--sage-d);
   border:1px solid var(--sage-d);
   box-shadow:none;
 }
-.btn-outline:hover{background:var(--sage-d);color:#F4ECDD}
+.btn-outline:hover{background:var(--sage-d);color:#FCFBF9}
 
 /* Footer */
 footer{
@@ -1010,10 +1012,10 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
   background:var(--card);color:var(--ink);
   font-family:var(--sans);font-style:normal;font-size:.9rem;font-weight:400;
   cursor:pointer;
-  box-shadow:0 6px 16px rgba(58,49,38,.06);
+  box-shadow:0 6px 16px rgba(46,33,59,.07);
   transition:transform .25s,background .25s,border-color .25s;
 }
-.btn-petals:hover{transform:translateY(-2px);background:#FAF4E8;border-color:var(--sage-d)}
+.btn-petals:hover{transform:translateY(-2px);background:#FFFFFF;border-color:var(--sage-d)}
 .btn-petals svg{width:17px;height:17px}
 
 /* Scroll Reveals */
@@ -1039,132 +1041,143 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
 
 <body class="locked">
 
-<!-- Subtle paper grain & scroll progress bar -->
+<!-- Subtle paper grain, scroll progress bar & floating petals canvas -->
 <div class="paper-grain" aria-hidden="true"></div>
 <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
 <canvas id="petals-canvas" aria-hidden="true"></canvas>
 
 <!-- ==========================================================================
-     REUSABLE FINE-ART BOTANICAL & ORNAMENTAL VECTOR SYMBOLS
+     REUSABLE FINE-ART BOTANICAL & ORNAMENTAL VECTOR SYMBOLS (VIOLET & BLANC CASSÉ)
      ========================================================================== -->
 <svg class="svg-defs" aria-hidden="true" focusable="false">
   <defs>
-    <!-- Soft Botanical Gradients -->
+    <!-- Soft Botanical Gradients (Violet & Blanc Cassé) -->
     <radialGradient id="bloomHalo" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#D8B56C" stop-opacity=".55"/>
-      <stop offset="60%" stop-color="#E9C6BF" stop-opacity=".22"/>
-      <stop offset="100%" stop-color="#E9C6BF" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#D8BD87" stop-opacity=".52"/>
+      <stop offset="60%" stop-color="#CDB7E2" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#CDB7E2" stop-opacity="0"/>
     </radialGradient>
     <linearGradient id="petalBack" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#DFB2AA"/>
-      <stop offset="100%" stop-color="#BA7D75"/>
+      <stop offset="0%" stop-color="#A67EC6"/>
+      <stop offset="100%" stop-color="#69428C"/>
     </linearGradient>
     <linearGradient id="petalMid" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#EBC8C1"/>
-      <stop offset="100%" stop-color="#CC9189"/>
+      <stop offset="0%" stop-color="#CCB5E3"/>
+      <stop offset="100%" stop-color="#8B62AF"/>
     </linearGradient>
     <linearGradient id="petalFront" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#F6E4DE"/>
-      <stop offset="55%" stop-color="#E6BCB5"/>
-      <stop offset="100%" stop-color="#CF968E"/>
+      <stop offset="0%" stop-color="#F6F1FA"/>
+      <stop offset="55%" stop-color="#C9B0E1"/>
+      <stop offset="100%" stop-color="#9A72BC"/>
     </linearGradient>
     <linearGradient id="sepalGrad" x1="50%" y1="0%" x2="50%" y2="100%">
-      <stop offset="0%" stop-color="#7F9169"/>
-      <stop offset="100%" stop-color="#55633F"/>
+      <stop offset="0%" stop-color="#8C74A6"/>
+      <stop offset="100%" stop-color="#563974"/>
     </linearGradient>
     <radialGradient id="goldHeart" cx="38%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#E6C987"/>
-      <stop offset="58%" stop-color="#B8924A"/>
-      <stop offset="100%" stop-color="#8F6E30"/>
+      <stop offset="0%" stop-color="#EAD095"/>
+      <stop offset="58%" stop-color="#B69459"/>
+      <stop offset="100%" stop-color="#886932"/>
     </radialGradient>
     <radialGradient id="roseOuter" cx="45%" cy="35%" r="65%">
-      <stop offset="0%" stop-color="#F3DDD7"/>
-      <stop offset="65%" stop-color="#DFB0A8"/>
-      <stop offset="100%" stop-color="#C78E86"/>
+      <stop offset="0%" stop-color="#F0E7F7"/>
+      <stop offset="65%" stop-color="#B996D6"/>
+      <stop offset="100%" stop-color="#855CA8"/>
     </radialGradient>
     <radialGradient id="roseInner" cx="45%" cy="40%" r="60%">
-      <stop offset="0%" stop-color="#FAF0EC"/>
-      <stop offset="60%" stop-color="#E8C2BA"/>
-      <stop offset="100%" stop-color="#D19890"/>
+      <stop offset="0%" stop-color="#FBF9FD"/>
+      <stop offset="60%" stop-color="#D5C0E9"/>
+      <stop offset="100%" stop-color="#A077C1"/>
     </radialGradient>
     <linearGradient id="leafGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#8A9B75"/>
-      <stop offset="100%" stop-color="#5A6944"/>
+      <stop offset="0%" stop-color="#9B87B2"/>
+      <stop offset="100%" stop-color="#5D427A"/>
+    </linearGradient>
+
+    <!-- Warm Candlelit Lantern, Royal Violet Wax Seal & Off-White Paper Gradients -->
+    <radialGradient id="lampGlassGrad" cx="50%" cy="52%" r="52%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="42%" stop-color="#FFEBA8"/>
+      <stop offset="78%" stop-color="#E5B95C"/>
+      <stop offset="100%" stop-color="#B88735"/>
+    </radialGradient>
+    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C97E"/>
+      <stop offset="48%" stop-color="#B69459"/>
+      <stop offset="100%" stop-color="#7B5D27"/>
+    </linearGradient>
+    <radialGradient id="waxVioletGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#9B72BE"/>
+      <stop offset="55%" stop-color="#6A428E"/>
+      <stop offset="100%" stop-color="#452661"/>
+    </radialGradient>
+    <linearGradient id="envPaperLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FDFCFA"/>
+      <stop offset="100%" stop-color="#F2ECF7"/>
+    </linearGradient>
+    <linearGradient id="envPaperMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F6F2F9"/>
+      <stop offset="100%" stop-color="#E7DDF1"/>
     </linearGradient>
 
     <!-- Sculpted Garden Rose (Organic Layered Bezier Petals) -->
     <symbol id="rose-bloom" viewBox="0 0 120 120">
-      <!-- Outer soft scalloped petals -->
-      <g fill="url(#roseOuter)" stroke="#FAF4E8" stroke-width=".8" stroke-opacity=".55">
+      <g fill="url(#roseOuter)" stroke="#FCFBF9" stroke-width=".8" stroke-opacity=".55">
         <path d="M60 60 C38 44 26 16 60 12 C94 16 82 44 60 60 Z"/>
         <path d="M60 60 C38 44 26 16 60 12 C94 16 82 44 60 60 Z" transform="rotate(72 60 60)"/>
         <path d="M60 60 C38 44 26 16 60 12 C94 16 82 44 60 60 Z" transform="rotate(144 60 60)"/>
         <path d="M60 60 C38 44 26 16 60 12 C94 16 82 44 60 60 Z" transform="rotate(216 60 60)"/>
         <path d="M60 60 C38 44 26 16 60 12 C94 16 82 44 60 60 Z" transform="rotate(288 60 60)"/>
       </g>
-      <!-- Mid cupped petals -->
-      <g fill="url(#roseInner)" stroke="#FAF4E8" stroke-width=".75" stroke-opacity=".7">
+      <g fill="url(#roseInner)" stroke="#FCFBF9" stroke-width=".75" stroke-opacity=".7">
         <path d="M60 60 C44 48 39 26 60 23 C81 26 76 48 60 60 Z" transform="rotate(36 60 60)"/>
         <path d="M60 60 C44 48 39 26 60 23 C81 26 76 48 60 60 Z" transform="rotate(108 60 60)"/>
         <path d="M60 60 C44 48 39 26 60 23 C81 26 76 48 60 60 Z" transform="rotate(180 60 60)"/>
         <path d="M60 60 C44 48 39 26 60 23 C81 26 76 48 60 60 Z" transform="rotate(252 60 60)"/>
         <path d="M60 60 C44 48 39 26 60 23 C81 26 76 48 60 60 Z" transform="rotate(324 60 60)"/>
       </g>
-      <!-- Inner rosebud swirl & delicate golden stamen -->
       <path d="M60 44 C70 44 76 52 74 61 C72 70 61 75 52 71 C44 67 42 56 49 49 C55 44 64 46 66 53 C68 59 63 65 57 64 C53 63 51 58 55 55" fill="none" stroke="var(--rose-d)" stroke-width="1.6" stroke-linecap="round" opacity=".78"/>
       <circle cx="60" cy="59" r="6.2" fill="url(#goldHeart)"/>
-      <g fill="#FAF4E8" opacity=".82">
+      <g fill="#FCFBF9" opacity=".85">
         <circle cx="57" cy="56" r="1.1"/>
         <circle cx="63" cy="57" r="1"/>
         <circle cx="60" cy="62" r="1.1"/>
       </g>
     </symbol>
 
-    <!-- Fine-Art Diagonal Corner Bouquet (Sculpted Roses, Veined Eucalyptus & Gold Line-Art) -->
+    <!-- Fine-Art Diagonal Corner Bouquet (Sculpted Violet Roses, Leaves & Gold Line-Art) -->
     <symbol id="botanical-bouquet" viewBox="0 0 340 340">
-      <!-- Whisper-thin gold botanical line-art background sprig -->
-      <g fill="none" stroke="var(--gold)" stroke-linecap="round" opacity=".58">
+      <g fill="none" stroke="var(--gold)" stroke-linecap="round" opacity=".6">
         <path d="M24 24 C92 52 162 56 268 38" stroke-width="1.25"/>
         <path d="M24 24 C56 96 60 176 42 284" stroke-width="1.25"/>
         <path d="M142 52 C158 34 176 24 196 20" stroke-width="1"/>
         <path d="M52 152 C34 168 24 188 18 212" stroke-width="1"/>
-        <!-- Fine gold outline leaves -->
         <path d="M224 44 C236 28 256 26 266 36 C252 48 234 50 224 44 Z" stroke-width="1.1"/>
         <path d="M188 49 C202 64 222 68 234 58 C220 46 202 44 188 49 Z" stroke-width="1.1"/>
         <path d="M48 228 C64 238 68 258 58 270 C46 256 44 240 48 228 Z" stroke-width="1.1"/>
         <path d="M46 190 C30 202 26 222 36 236 C48 222 52 204 46 190 Z" stroke-width="1.1"/>
       </g>
-
-      <!-- Graceful arched sage stems -->
-      <g fill="none" stroke="var(--sage-d)" stroke-linecap="round" opacity=".82">
+      <g fill="none" stroke="var(--sage-d)" stroke-linecap="round" opacity=".8">
         <path d="M18 18 C72 62 128 84 222 86" stroke-width="2.1"/>
         <path d="M18 18 C64 78 86 142 84 238" stroke-width="2.1"/>
         <path d="M72 68 C118 106 154 134 188 168" stroke-width="1.5" opacity=".75"/>
       </g>
-
-      <!-- Tapered olive & eucalyptus foliage with delicate central veins -->
-      <g fill="url(#leafGrad)" opacity=".88">
-        <!-- Upper horizontal arch leaves -->
+      <g fill="url(#leafGrad)" opacity=".86">
         <path d="M108 66 C122 44 150 38 166 50 C148 66 124 72 108 66 Z"/>
         <path d="M138 78 C154 96 180 102 196 90 C178 76 156 72 138 78 Z"/>
         <path d="M184 84 C200 68 224 68 236 80 C220 92 198 92 184 84 Z" opacity=".78"/>
-        <!-- Left vertical arch leaves -->
         <path d="M64 114 C44 128 38 156 50 172 C66 154 72 130 64 114 Z"/>
         <path d="M78 148 C96 164 102 190 90 206 C76 188 72 166 78 148 Z"/>
         <path d="M84 196 C68 212 68 236 80 248 C92 232 92 210 84 196 Z" opacity=".78"/>
-        <!-- Inner diagonal accent leaves -->
         <path d="M126 112 C146 104 170 112 178 128 C158 134 138 126 126 112 Z" opacity=".72"/>
         <path d="M112 124 C104 144 112 168 128 176 C134 156 126 136 112 124 Z" opacity=".72"/>
       </g>
-      <!-- Subtle cream leaf veins -->
-      <g fill="none" stroke="#F4ECDD" stroke-width=".85" opacity=".55" stroke-linecap="round">
+      <g fill="none" stroke="#FCFBF9" stroke-width=".85" opacity=".55" stroke-linecap="round">
         <path d="M112 64 Q138 56 160 51"/>
         <path d="M142 79 Q168 86 190 89"/>
         <path d="M62 118 Q54 144 51 166"/>
         <path d="M79 152 Q86 178 89 200"/>
       </g>
-
-      <!-- Tiny gold pearls & ivory baby's breath buds -->
       <g fill="var(--gold)" opacity=".85">
         <circle cx="196" cy="20" r="3"/>
         <circle cx="204" cy="28" r="2.1"/>
@@ -1173,15 +1186,13 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
         <circle cx="26" cy="220" r="2.1"/>
         <circle cx="42" cy="284" r="2.8"/>
       </g>
-      <g fill="#FAF4E8" stroke="var(--line)" stroke-width=".6">
+      <g fill="#FCFBF9" stroke="var(--line)" stroke-width=".6">
         <circle cx="192" cy="170" r="4"/>
         <circle cx="182" cy="178" r="3"/>
         <circle cx="198" cy="160" r="2.6"/>
         <circle cx="242" cy="88" r="3.4"/>
         <circle cx="88" cy="252" r="3.4"/>
       </g>
-
-      <!-- Sculpted Blush Rosebuds -->
       <g transform="translate(204 72) rotate(68)">
         <path d="M0 16 C-8 8 -7 -6 0 -14 C7 -6 8 8 0 16 Z" fill="url(#petalFront)"/>
         <path d="M0 16 C-9 12 -9 4 -5 -2 C-3 6 -1 11 0 16 Z" fill="var(--sage)"/>
@@ -1192,20 +1203,17 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
         <path d="M0 16 C-9 12 -9 4 -5 -2 C-3 6 -1 11 0 16 Z" fill="var(--sage)"/>
         <path d="M0 16 C9 12 9 4 5 -2 C3 6 1 11 0 16 Z" fill="var(--sage)"/>
       </g>
-
-      <!-- Focal Sculpted Garden Roses -->
       <use href="#rose-bloom" x="78" y="42" width="76" height="76"/>
       <use href="#rose-bloom" x="38" y="96" width="66" height="66"/>
       <use href="#rose-bloom" x="-8" y="-8" width="118" height="118"/>
     </symbol>
 
-    <!-- Airy Fine-Line Gold & Sage Tendril (Balances opposite corners lightly) -->
+    <!-- Airy Fine-Line Gold & Violet Tendril -->
     <symbol id="botanical-tendril" viewBox="0 0 240 240">
       <g fill="none" stroke="var(--gold)" stroke-linecap="round">
         <path d="M12 12 C62 32 108 66 154 128" stroke-width="1.35" opacity=".72"/>
         <path d="M44 26 C88 20 132 28 182 52" stroke-width="1.1" opacity=".55"/>
         <path d="M26 44 C20 88 28 134 52 184" stroke-width="1.1" opacity=".55"/>
-        <!-- Delicate line-art petals & leaves -->
         <path d="M78 54 C96 42 118 46 126 60 C108 68 90 66 78 54 Z" stroke-width="1.1" opacity=".7"/>
         <path d="M104 76 C92 94 96 116 110 124 C118 106 116 88 104 76 Z" stroke-width="1.1" opacity=".7"/>
         <path d="M126 98 C144 90 164 98 170 112 C152 118 136 112 126 98 Z" stroke-width="1.05" opacity=".62"/>
@@ -1238,32 +1246,6 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
       <circle cx="28" cy="4" r="1.8" fill="var(--gold-l)"/>
       <circle cx="4" cy="28" r="1.8" fill="var(--gold-l)"/>
     </symbol>
-
-    <!-- Warm Candlelit Lantern & Wax Seal Gradients -->
-    <radialGradient id="lampGlassGrad" cx="50%" cy="52%" r="52%">
-      <stop offset="0%" stop-color="#FFFDF5"/>
-      <stop offset="42%" stop-color="#FFEBA8"/>
-      <stop offset="78%" stop-color="#E5B95C"/>
-      <stop offset="100%" stop-color="#B88735"/>
-    </radialGradient>
-    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#E8C97E"/>
-      <stop offset="48%" stop-color="#B8924A"/>
-      <stop offset="100%" stop-color="#7B5D27"/>
-    </linearGradient>
-    <radialGradient id="waxGoldGrad" cx="35%" cy="30%" r="70%">
-      <stop offset="0%" stop-color="#F1D58E"/>
-      <stop offset="55%" stop-color="#C49A4B"/>
-      <stop offset="100%" stop-color="#8B6829"/>
-    </radialGradient>
-    <linearGradient id="envPaperLight" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#F7EFE2"/>
-      <stop offset="100%" stop-color="#E9DBC3"/>
-    </linearGradient>
-    <linearGradient id="envPaperMid" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#EFE3CE"/>
-      <stop offset="100%" stop-color="#DECBA9"/>
-    </linearGradient>
   </defs>
 </svg>
 
@@ -1306,9 +1288,9 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
           <path class="bud-leaf leaf-r" d="M100 169 C116 162 129 163 138 152 C123 149 110 155 100 165 Z" fill="var(--sage)"/>
 
           <!-- Back Petals -->
-          <path class="bud-petal p-back-c" d="M100 138 C76 120 73 76 100 50 C127 76 124 120 100 138 Z" fill="url(#petalBack)" stroke="#F4ECDD" stroke-width=".7" stroke-opacity=".45"/>
-          <path class="bud-petal p-back-l" d="M100 138 C75 122 72 79 98 54 C122 80 120 120 100 138 Z" fill="url(#petalBack)" stroke="#F4ECDD" stroke-width=".7" stroke-opacity=".45"/>
-          <path class="bud-petal p-back-r" d="M100 138 C125 122 128 79 102 54 C78 80 80 120 100 138 Z" fill="url(#petalBack)" stroke="#F4ECDD" stroke-width=".7" stroke-opacity=".45"/>
+          <path class="bud-petal p-back-c" d="M100 138 C76 120 73 76 100 50 C127 76 124 120 100 138 Z" fill="url(#petalBack)" stroke="#FCFBF9" stroke-width=".7" stroke-opacity=".45"/>
+          <path class="bud-petal p-back-l" d="M100 138 C75 122 72 79 98 54 C122 80 120 120 100 138 Z" fill="url(#petalBack)" stroke="#FCFBF9" stroke-width=".7" stroke-opacity=".45"/>
+          <path class="bud-petal p-back-r" d="M100 138 C125 122 128 79 102 54 C78 80 80 120 100 138 Z" fill="url(#petalBack)" stroke="#FCFBF9" stroke-width=".7" stroke-opacity=".45"/>
 
           <!-- Glowing Golden Heart & Monogram Revealed Inside -->
           <g class="bud-core">
@@ -1319,27 +1301,27 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
               <line x1="100" y1="112" x2="72" y2="104"/>
               <line x1="100" y1="112" x2="128" y2="104"/>
             </g>
-            <g fill="#FAF4E8">
+            <g fill="#FCFBF9">
               <circle cx="100" cy="79" r="2.5"/>
               <circle cx="79" cy="86" r="2.2"/>
               <circle cx="121" cy="86" r="2.2"/>
               <circle cx="71" cy="104" r="2"/>
               <circle cx="129" cy="104" r="2"/>
             </g>
-            <circle cx="100" cy="112" r="21" fill="url(#goldHeart)" stroke="#FAF4E8" stroke-width="1.2" stroke-opacity=".75"/>
-            <text id="bud-monogram" x="100" y="117" text-anchor="middle" fill="#FAF4E8" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing=".8">H &amp; N</text>
+            <circle cx="100" cy="112" r="21" fill="url(#goldHeart)" stroke="#FCFBF9" stroke-width="1.2" stroke-opacity=".75"/>
+            <text id="bud-monogram" x="100" y="117" text-anchor="middle" fill="#FCFBF9" font-family="Cormorant Garamond, Georgia, serif" font-size="13.5" font-weight="600" letter-spacing=".8">H &amp; N</text>
           </g>
 
           <!-- Middle Cupped Petals -->
-          <path class="bud-petal p-mid-l" d="M100 138 C68 122 69 78 96 58 C113 84 113 118 100 138 Z" fill="url(#petalMid)" stroke="#FAF4E8" stroke-width=".85" stroke-opacity=".55"/>
-          <path class="bud-petal p-mid-r" d="M100 138 C132 122 131 78 104 58 C87 84 87 118 100 138 Z" fill="url(#petalMid)" stroke="#FAF4E8" stroke-width=".85" stroke-opacity=".55"/>
+          <path class="bud-petal p-mid-l" d="M100 138 C68 122 69 78 96 58 C113 84 113 118 100 138 Z" fill="url(#petalMid)" stroke="#FCFBF9" stroke-width=".85" stroke-opacity=".55"/>
+          <path class="bud-petal p-mid-r" d="M100 138 C132 122 131 78 104 58 C87 84 87 118 100 138 Z" fill="url(#petalMid)" stroke="#FCFBF9" stroke-width=".85" stroke-opacity=".55"/>
 
           <!-- Front Outer Hugging Petals -->
-          <path class="bud-petal p-front-l" d="M100 140 C66 125 69 83 94 64 C109 90 110 120 100 140 Z" fill="url(#petalFront)" stroke="#FAF4E8" stroke-width=".9" stroke-opacity=".65"/>
-          <path class="bud-petal p-front-r" d="M100 140 C134 125 131 83 106 64 C91 90 90 120 100 140 Z" fill="url(#petalFront)" stroke="#FAF4E8" stroke-width=".9" stroke-opacity=".65"/>
-          <path class="bud-petal p-front-c" d="M100 142 C80 130 79 92 100 70 C121 92 120 130 100 142 Z" fill="url(#petalFront)" stroke="#FAF4E8" stroke-width="1" stroke-opacity=".75"/>
+          <path class="bud-petal p-front-l" d="M100 140 C66 125 69 83 94 64 C109 90 110 120 100 140 Z" fill="url(#petalFront)" stroke="#FCFBF9" stroke-width=".9" stroke-opacity=".65"/>
+          <path class="bud-petal p-front-r" d="M100 140 C134 125 131 83 106 64 C91 90 90 120 100 140 Z" fill="url(#petalFront)" stroke="#FCFBF9" stroke-width=".9" stroke-opacity=".65"/>
+          <path class="bud-petal p-front-c" d="M100 142 C80 130 79 92 100 70 C121 92 120 130 100 142 Z" fill="url(#petalFront)" stroke="#FCFBF9" stroke-width="1" stroke-opacity=".75"/>
 
-          <!-- Green Sepals & Calyx -->
+          <!-- Sepals & Calyx -->
           <path class="bud-sepal sepal-l" d="M100 144 C77 136 70 114 77 91 C84 112 90 128 100 139 Z" fill="url(#sepalGrad)"/>
           <path class="bud-sepal sepal-r" d="M100 144 C123 136 130 114 123 91 C116 112 110 128 100 139 Z" fill="url(#sepalGrad)"/>
           <path d="M88 139 Q100 153 112 139 Q100 133 88 139 Z" fill="var(--sage-d)"/>
@@ -1424,8 +1406,8 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
             <svg viewBox="0 0 460 280" preserveAspectRatio="xMidYMid slice">
               <defs>
                 <pattern id="linerLattice" width="36" height="36" patternUnits="userSpaceOnUse">
-                  <path d="M18 0 L36 18 L18 36 L0 18 Z" fill="none" stroke="#B8924A" stroke-width=".6" opacity=".42"/>
-                  <circle cx="18" cy="18" r="1.5" fill="#B8924A" opacity=".45"/>
+                  <path d="M18 0 L36 18 L18 36 L0 18 Z" fill="none" stroke="#B69459" stroke-width=".6" opacity=".42"/>
+                  <circle cx="18" cy="18" r="1.5" fill="#9E76BF" opacity=".42"/>
                 </pattern>
               </defs>
               <rect width="460" height="280" fill="url(#linerLattice)"/>
@@ -1437,8 +1419,8 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
         <!-- 3D Top Triangular Flap -->
         <div class="env-flap-top" aria-hidden="true">
           <svg viewBox="0 0 460 185" preserveAspectRatio="none">
-            <path d="M2 2 H458 L244 171 C236 177 224 177 216 171 Z" fill="url(#envPaperLight)" stroke="#C9B896" stroke-width="1.6"/>
-            <path d="M18 10 H442 L240 160 C234 164 226 164 220 160 Z" fill="none" stroke="#B8924A" stroke-width="1.1" opacity=".68"/>
+            <path d="M2 2 H458 L244 171 C236 177 224 177 216 171 Z" fill="url(#envPaperLight)" stroke="#D6C9E2" stroke-width="1.6"/>
+            <path d="M18 10 H442 L240 160 C234 164 226 164 220 160 Z" fill="none" stroke="#B69459" stroke-width="1.1" opacity=".68"/>
           </svg>
         </div>
 
@@ -1456,7 +1438,7 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
               <circle cx="44" cy="52" r="20" stroke="var(--gold-l)" stroke-width="1" opacity=".6"/>
               <circle cx="76" cy="52" r="24" stroke="var(--rose)" stroke-width="3.2"/>
               <circle cx="76" cy="52" r="20" stroke="var(--rose-2)" stroke-width="1" opacity=".7"/>
-              <polygon points="44,18 52,25 44,31 36,25" fill="#F8F3E8" stroke="var(--gold)" stroke-width="1.5"/>
+              <polygon points="44,18 52,25 44,31 36,25" fill="#FCFBF9" stroke="var(--gold)" stroke-width="1.5"/>
               <g class="sparkle-twinkle" fill="var(--gold)">
                 <path d="M44 4 L46 11 L53 13 L46 15 L44 22 L42 15 L35 13 L42 11 Z"/>
               </g>
@@ -1478,25 +1460,22 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
         <!-- Front Envelope Pocket (Left, Right & Bottom Folds) -->
         <div class="env-pocket" aria-hidden="true">
           <svg class="env-pocket-svg" viewBox="0 0 460 290" preserveAspectRatio="none">
-            <!-- Left & Right Triangular Folds -->
-            <polygon points="0,0 230,152 0,290" fill="url(#envPaperMid)" stroke="#C9B896" stroke-width="1.2"/>
-            <polygon points="460,0 230,152 460,290" fill="url(#envPaperMid)" stroke="#C9B896" stroke-width="1.2"/>
-            <!-- Bottom Overlapping Fold -->
-            <path d="M0 290 L212 138 C222 130 238 130 248 138 L460 290 Z" fill="url(#envPaperLight)" stroke="#C9B896" stroke-width="1.5"/>
-            <path d="M18 282 L214 148 C224 141 236 141 246 148 L442 282" fill="none" stroke="#B8924A" stroke-width="1" opacity=".55"/>
+            <polygon points="0,0 230,152 0,290" fill="url(#envPaperMid)" stroke="#D6C9E2" stroke-width="1.2"/>
+            <polygon points="460,0 230,152 460,290" fill="url(#envPaperMid)" stroke="#D6C9E2" stroke-width="1.2"/>
+            <path d="M0 290 L212 138 C222 130 238 130 248 138 L460 290 Z" fill="url(#envPaperLight)" stroke="#D6C9E2" stroke-width="1.5"/>
+            <path d="M18 282 L214 148 C224 141 236 141 246 148 L442 282" fill="none" stroke="#B69459" stroke-width="1" opacity=".55"/>
           </svg>
         </div>
 
-        <!-- Wax Seal & Invitation Prompt on Front of Envelope -->
+        <!-- Royal Violet Wax Seal & Prompt on Front of Envelope -->
         <div class="env-front-ui">
           <div class="env-seal-wrap" id="env-seal">
             <span class="env-seal-pulse" aria-hidden="true"></span>
             <svg class="env-seal-svg" viewBox="0 0 90 90" aria-hidden="true">
-              <!-- Scalloped organic wax edge -->
-              <path d="M45 6 C52 6 57 10 63 11 C70 12 75 18 78 24 C81 30 85 37 84 44 C83 51 82 58 78 64 C74 71 69 77 62 80 C55 83 50 85 43 84 C36 83 29 82 23 78 C16 74 11 68 8 60 C5 53 5 45 7 38 C9 31 11 23 16 18 C22 12 29 9 36 7 C39 6 42 6 45 6 Z" fill="url(#waxGoldGrad)"/>
-              <circle cx="45" cy="45" r="30" fill="none" stroke="#FAF4E8" stroke-width="1.1" opacity=".68"/>
-              <circle cx="45" cy="45" r="25" fill="none" stroke="#8B6829" stroke-width="1" stroke-dasharray="2.5 3" opacity=".55"/>
-              <text id="env-monogram" x="45" y="50" text-anchor="middle" fill="#FAF4E8" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="600" letter-spacing=".8">H &amp; N</text>
+              <path d="M45 6 C52 6 57 10 63 11 C70 12 75 18 78 24 C81 30 85 37 84 44 C83 51 82 58 78 64 C74 71 69 77 62 80 C55 83 50 85 43 84 C36 83 29 82 23 78 C16 74 11 68 8 60 C5 53 5 45 7 38 C9 31 11 23 16 18 C22 12 29 9 36 7 C39 6 42 6 45 6 Z" fill="url(#waxVioletGrad)"/>
+              <circle cx="45" cy="45" r="30" fill="none" stroke="#FCFBF9" stroke-width="1.1" opacity=".72"/>
+              <circle cx="45" cy="45" r="25" fill="none" stroke="#391E52" stroke-width="1" stroke-dasharray="2.5 3" opacity=".55"/>
+              <text id="env-monogram" x="45" y="50" text-anchor="middle" fill="#FCFBF9" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="600" letter-spacing=".8">H &amp; N</text>
             </svg>
           </div>
           <p class="env-sub" data-t="letterFrom"></p>
@@ -1514,7 +1493,6 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
     <svg class="date-swag" viewBox="0 0 960 100" fill="none" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
       <path d="M0 4 Q160 66 320 12 Q400 44 480 6 Q560 44 640 12 Q800 66 960 4" stroke="var(--gold)" stroke-width="1.4" opacity=".72"/>
       <path d="M0 10 Q160 80 320 20 Q400 54 480 12 Q560 54 640 20 Q800 80 960 10" stroke="var(--gold-l)" stroke-width="1" stroke-dasharray="3 6" opacity=".68"/>
-      <!-- Hanging pearl drops -->
       <g fill="var(--gold)">
         <circle cx="160" cy="44" r="3"/><circle cx="320" cy="18" r="2.6"/>
         <circle cx="400" cy="34" r="2.2"/><circle cx="560" cy="34" r="2.2"/>
@@ -1527,7 +1505,6 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
 
     <!-- Flanking Crescent & Twinkling Evening Stars -->
     <svg class="lamp-stars" viewBox="0 0 620 120" fill="none" aria-hidden="true">
-      <!-- Delicate crescent moon on the left -->
       <path d="M98 30 C84 32 74 44 76 58 C78 72 90 81 103 79 C93 84 80 80 73 70 C66 58 70 43 81 35 C86 31 92 29 98 30 Z" fill="var(--gold)" opacity=".82"/>
       <g class="sparkle-twinkle" fill="var(--gold)">
         <path d="M138 22 L140 28 L146 30 L140 32 L138 38 L136 32 L130 30 L136 28 Z"/>
@@ -1550,8 +1527,7 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
         <svg class="lamp-svg" viewBox="0 0 140 216" fill="none" aria-hidden="true">
           <!-- Hanging Braided Brass Wire starting right from top edge (y=0) -->
           <line x1="70" y1="0" x2="70" y2="82" stroke="url(#brassGrad)" stroke-width="2.4"/>
-          <line x1="70" y1="6" x2="70" y2="80" stroke="#FAF4E8" stroke-width=".7" stroke-dasharray="4 5" opacity=".65"/>
-          <!-- Decorative Hanging Ring & Chain Loop -->
+          <line x1="70" y1="6" x2="70" y2="80" stroke="#FCFBF9" stroke-width=".7" stroke-dasharray="4 5" opacity=".65"/>
           <circle cx="70" cy="87" r="6" stroke="url(#brassGrad)" stroke-width="2.2"/>
           <circle cx="70" cy="96" r="3" fill="var(--gold)"/>
 
@@ -1574,7 +1550,7 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
           <path d="M53 154 C53 140 62 134 70 131 C78 134 87 140 87 154 V178 H53 Z" stroke="url(#brassGrad)" stroke-width="1.4" opacity=".82"/>
           <path d="M41 154 C44 143 49 138 53 136 M99 154 C96 143 91 138 87 136" stroke="url(#brassGrad)" stroke-width="1.15" opacity=".75"/>
 
-          <!-- Inner Flickering Candle / Warm Filament Flame -->
+          <!-- Inner Flickering Candle Flame -->
           <g class="lamp-flame">
             <path d="M70 144 C76 153 77 163 70 169 C63 163 64 153 70 144 Z" fill="#FFFDF6"/>
             <path d="M70 150 C73.5 156 74 162 70 166 C66 162 66.5 156 70 150 Z" fill="#FFE082"/>
@@ -1607,7 +1583,7 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
   </section>
 
   <!-- ========================================================================
-       VENUE SECTION (Ornate Arch, Olive Sprigs, Pulsing Map Pin & Calendar)
+       VENUE SECTION (Ornate Arch, Botanical Sprigs, Pulsing Map Pin & Calendar)
        ======================================================================== -->
   <section class="block" id="place">
     <div class="side-leaf s-left" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
@@ -1623,26 +1599,23 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
       <svg class="corner-orn c-bl" aria-hidden="true"><use href="#filigree-corner"/></svg>
       <svg class="corner-orn c-br" aria-hidden="true"><use href="#filigree-corner"/></svg>
 
-      <!-- Custom Ornate Pointed Arch, Flanking Olive Sprigs & Animated Map Pin SVG -->
+      <!-- Custom Ornate Pointed Arch, Flanking Sprigs & Animated Map Pin SVG -->
       <svg class="sec-icon-wide reveal zoom" viewBox="0 0 140 112" fill="none" aria-hidden="true">
         <path d="M32 100 V50 C32 26 52 18 70 8 C88 18 108 26 108 50 V100" stroke="var(--gold)" stroke-width="1.8"/>
         <path d="M40 100 V52 C40 33 56 25 70 17 C84 25 100 33 100 52 V100" stroke="var(--line)" stroke-width="1.2"/>
         <line x1="16" y1="100" x2="124" y2="100" stroke="var(--gold)" stroke-width="1.5"/>
-        <!-- Miniature flanking botanical sprigs -->
         <path d="M24 100 C18 84 18 70 25 56" stroke="var(--sage)" stroke-width="1.3" stroke-linecap="round"/>
         <ellipse cx="18" cy="76" rx="3.2" ry="6.5" transform="rotate(-32 18 76)" fill="var(--sage)" opacity=".75"/>
         <ellipse cx="26" cy="68" rx="3" ry="6" transform="rotate(28 26 68)" fill="var(--sage)" opacity=".75"/>
         <path d="M116 100 C122 84 122 70 115 56" stroke="var(--sage)" stroke-width="1.3" stroke-linecap="round"/>
         <ellipse cx="122" cy="76" rx="3.2" ry="6.5" transform="rotate(32 122 76)" fill="var(--sage)" opacity=".75"/>
         <ellipse cx="114" cy="68" rx="3" ry="6" transform="rotate(-28 114 68)" fill="var(--sage)" opacity=".75"/>
-        <!-- Twinkling crown stars -->
         <g class="sparkle-twinkle" fill="var(--gold)">
           <path d="M34 18 L35.2 21.8 L39 23 L35.2 24.2 L34 28 L32.8 24.2 L29 23 L32.8 21.8 Z"/>
         </g>
         <g class="sparkle-twinkle d2" fill="var(--gold-l)">
           <path d="M106 18 L107.2 21.8 L111 23 L107.2 24.2 L106 28 L104.8 24.2 L101 23 L104.8 21.8 Z"/>
         </g>
-        <!-- Pulsing Map Pin -->
         <circle class="radar-ring" cx="70" cy="61" r="12" stroke="var(--rose)" stroke-width="1.6"/>
         <circle class="radar-ring r2" cx="70" cy="61" r="12" stroke="var(--gold)" stroke-width="1.3"/>
         <path d="M70 41 C61 41 54 48 54 57 C54 69 70 85 70 85 C70 85 86 69 86 57 C86 48 79 41 70 41 Z" fill="var(--sage-d)"/>
@@ -1972,7 +1945,7 @@ const TEXT = {
   const ctx = canvas ? canvas.getContext("2d") : null;
   let cw = 0, ch = 0;
   const particles = [];
-  const COLORS = ["#D9A7A0", "#E9C6BF", "#D8B56C", "#B8924A", "#F4ECDD"];
+  const COLORS = ["#9E76BF", "#CDB7E2", "#7B589C", "#D8BD87", "#FCFBF9"];
 
   function resizeCanvas(){
     if (!canvas || !ctx) return;
@@ -2158,7 +2131,7 @@ const TEXT = {
     envelope.setAttribute("aria-expanded", "true");
     envStage.classList.add("is-opening");
 
-    // Burst golden sparkles & rose petals from the wax seal
+    // Burst golden sparkles & lilac petals from the royal violet wax seal
     const seal = $("env-seal") || envelope;
     const r = seal.getBoundingClientRect();
     burstPetals(r.left + r.width / 2, r.top + r.height / 2, 34);
