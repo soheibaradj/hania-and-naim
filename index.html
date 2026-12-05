@@ -24,7 +24,6 @@
   --ink:#3A3126; --muted:#6E6150; --sage:#6F7F5B; --sage-d:#55633F; --rose:#D9A7A0; --rose-2:#E9C6BF; --gold:#B8924A;
   --serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;}
 
-
 :root{
   --beige:#F7F4F0;
   --beige-2:#EDE7F2;
@@ -198,10 +197,15 @@ html[lang="ar"] .env-hint{
 
 /* Airy botanical silhouettes on cover doors */
 .cover-sprig{
-  position:absolute;width:clamp(150px,28vw,300px);opacity:.32;pointer-events:none;
+  position:absolute;width:clamp(150px,28vw,300px);opacity:.38;pointer-events:none;
 }
 .cover-door.left .cover-sprig{top:-1.5rem;left:-2rem}
 .cover-door.right .cover-sprig{bottom:-1.5rem;right:-2rem;transform:rotate(180deg)}
+.cover-cluster{
+  position:absolute;width:clamp(115px,22vw,210px);opacity:.32;pointer-events:none;
+}
+.cover-door.left .cover-cluster{bottom:-1rem;left:-1.2rem;transform:scaleY(-1)}
+.cover-door.right .cover-cluster{top:-1rem;right:-1.2rem;transform:scaleX(-1)}
 
 /* Filigree inner frame on the cover */
 .cover-frame{
@@ -411,6 +415,17 @@ html[lang="ar"] .env-hint{
   aspect-ratio:520 / 580;
   display:flex;align-items:center;justify-content:center;
 }
+.arch-flower{
+  position:absolute;pointer-events:none;z-index:3;
+  width:clamp(84px, 19vw, 134px);
+  filter:drop-shadow(0 8px 16px rgba(46,33,59,.1));
+  transition:opacity .9s ease .55s,transform 1s cubic-bezier(.2,.8,.2,1) .55s;
+}
+.arch-flower.af-bl{bottom:-18px;left:-26px;transform:rotate(-8deg)}
+.arch-flower.af-tr{top:22px;right:-24px;width:clamp(74px, 16vw, 116px);transform:scaleX(-1) rotate(-10deg)}
+.js .arch-flower{opacity:0;transform:scale(.82)}
+body.ready .arch-flower.af-bl{opacity:.95;transform:rotate(-8deg)}
+body.ready .arch-flower.af-tr{opacity:.9;transform:scaleX(-1) rotate(-10deg)}
 .hero-arch{
   position:absolute;inset:0;
   width:100%;height:100%;
@@ -519,10 +534,55 @@ section.block{
 
 .side-leaf{
   position:absolute;width:clamp(140px,22vw,250px);
-  opacity:.22;pointer-events:none;z-index:0;
+  opacity:.28;pointer-events:none;z-index:0;
 }
 .side-leaf.s-left{top:1.5rem;inset-inline-start:-3.5rem}
 .side-leaf.s-right{bottom:1.5rem;inset-inline-end:-3.5rem;transform:rotate(180deg)}
+
+/* Lush section corner floral bouquets & card floral crowns */
+.sec-bouquet{
+  position:absolute;pointer-events:none;z-index:1;
+  width:clamp(135px, 24vw, 290px);
+  opacity:.72;
+}
+.sec-bouquet svg{
+  display:block;width:100%;height:auto;
+  animation:sway 9.5s ease-in-out infinite alternate;
+}
+.sec-bouquet.sb-tl{top:-1.2rem;left:-1.6rem}
+.sec-bouquet.sb-tr{top:-1.2rem;right:-1.6rem}
+.sec-bouquet.sb-tr svg{transform:scaleX(-1);animation:none}
+.sec-bouquet.sb-bl{bottom:-1.2rem;left:-1.6rem}
+.sec-bouquet.sb-bl svg{transform:scaleY(-1);animation:none}
+.sec-bouquet.sb-br{bottom:-1.2rem;right:-1.6rem}
+.sec-bouquet.sb-br svg{transform:rotate(180deg);animation:none}
+
+.sec-cluster{
+  position:absolute;pointer-events:none;z-index:1;
+  width:clamp(105px, 18vw, 190px);
+  opacity:.62;
+}
+.sec-cluster.sc-tl{top:1.2rem;left:-1rem}
+.sec-cluster.sc-tr{top:1.2rem;right:-1rem;transform:scaleX(-1)}
+.sec-cluster.sc-bl{bottom:.5rem;left:-1rem;transform:scaleY(-1)}
+.sec-cluster.sc-br{bottom:.5rem;right:-1rem;transform:scale(-1,-1)}
+
+.card-floral-crown{
+  position:absolute;top:-28px;left:50%;transform:translateX(-50%);
+  width:clamp(170px, 46vw, 250px);
+  pointer-events:none;z-index:3;
+  filter:drop-shadow(0 6px 12px rgba(46,33,59,.1));
+}
+.env-bloom{
+  position:absolute;bottom:-22px;pointer-events:none;z-index:7;
+  width:clamp(84px, 20vw, 128px);
+  filter:drop-shadow(0 8px 14px rgba(46,33,59,.12));
+  transition:transform .8s cubic-bezier(.22,1,.36,1),opacity .65s ease;
+}
+.env-bloom.eb-l{left:-26px;transform:rotate(-8deg)}
+.env-bloom.eb-r{right:-26px;transform:scaleX(-1) rotate(-8deg)}
+.env-stage.is-extracted .env-bloom.eb-l{transform:translate(-10px, 12px) rotate(-14deg) scale(.92)}
+.env-stage.is-extracted .env-bloom.eb-r{transform:translate(10px, 12px) scaleX(-1) rotate(-14deg) scale(.92)}
 
 /* Ornamental Section Divider */
 .sep{
@@ -856,36 +916,35 @@ section.date-stage{
   -webkit-tap-highlight-color:transparent;
 }
 .lamp-svg{
-  width:clamp(108px, 24vw, 134px);
+  width:clamp(124px, 27vw, 154px);
   height:auto;display:block;overflow:visible;
-  filter:drop-shadow(0 12px 18px rgba(46,33,59,.2));
+  filter:drop-shadow(0 12px 20px rgba(46,33,59,.18));
 }
-.lamp-flame{
-  transform-box:fill-box;transform-origin:50% 80%;
-  animation:flameFlicker 2.1s ease-in-out infinite alternate;
+.lamp-bulb-glow{
+  transform-box:fill-box;transform-origin:50% 50%;
+  animation:bulbBreathe 2.6s ease-in-out infinite alternate;
 }
-@keyframes flameFlicker{
-  0%{transform:scale(.93, .95) rotate(-2deg);opacity:.86}
-  50%{transform:scale(1.06, 1.09) rotate(1.5deg);opacity:1}
-  100%{transform:scale(.97, 1.02) rotate(-1deg);opacity:.92}
+@keyframes bulbBreathe{
+  0%{transform:scale(.94);opacity:.84}
+  100%{transform:scale(1.08);opacity:1}
 }
 
 /* Volumetric downward golden light cone attached to the swinging lamp */
 .lamp-beam{
   position:absolute;
-  top:clamp(142px, 31vw, 176px);
+  top:clamp(124px, 27vw, 154px);
   left:50%;transform:translateX(-50%);
-  width:clamp(300px, 84vw, 680px);
+  width:clamp(310px, 86vw, 700px);
   height:clamp(310px, 55vw, 450px);
   pointer-events:none;
   background:radial-gradient(
     ellipse 52% 88% at 50% 2%,
-    rgba(255,248,220,.58) 0%,
+    rgba(255,248,220,.6) 0%,
     rgba(255,229,158,.28) 36%,
     rgba(232,191,106,.08) 66%,
     rgba(232,191,106,0) 100%
   );
-  clip-path:polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+  clip-path:polygon(40% 0%, 60% 0%, 100% 100%, 0% 100%);
   filter:blur(8px);
   animation:beamPulse 3.4s ease-in-out infinite alternate;
 }
@@ -1004,6 +1063,13 @@ footer{
   position:relative;overflow:hidden;
 }
 footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;display:block}
+.foot-flower{
+  position:absolute;bottom:-1rem;pointer-events:none;z-index:0;
+  width:clamp(120px, 24vw, 220px);opacity:.65;
+}
+.foot-flower.ff-l{left:-1.2rem;transform:scaleY(-1)}
+.foot-flower.ff-r{right:-1.2rem;transform:scale(-1,-1)}
+footer > *:not(.foot-flower){position:relative;z-index:1}
 .celebrate-wrap{margin-top:1.8rem}
 .btn-petals{
   display:inline-flex;align-items:center;gap:.5rem;
@@ -1020,19 +1086,19 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
 
 /* Scroll Reveals */
 .js .reveal{
-  opacity:0;transform:translateY(32px);filter:blur(4px);
-  transition:opacity .95s ease,transform 1.05s cubic-bezier(.2,.7,.2,1),filter .95s ease;
-  transition-delay:var(--d,0s);
+@media (max-width:600px){
+  .sec-bouquet{width:clamp(110px, 32vw, 165px);opacity:.55}
+  .sec-cluster{width:clamp(88px, 24vw, 130px);opacity:.48}
+  .arch-flower.af-bl{left:-14px;bottom:-12px}
+  .arch-flower.af-tr{right:-12px;top:14px}
+  .env-bloom.eb-l{left:-12px;bottom:-14px}
+  .env-bloom.eb-r{right:-12px;bottom:-14px}
 }
-.js .reveal.from-l{transform:translateX(-54px)}
-.js .reveal.from-r{transform:translateX(54px)}
-.js .reveal.zoom{transform:scale(.9)}
-.js .reveal.in{opacity:1;transform:none;filter:none}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .reveal,.js .hero .rise,.js .env-stage .letter-el{opacity:1;transform:none;filter:none;transition:none}
-  .hero h1,.scroll svg,.fl svg,.seal-pulse,.env-seal-pulse,.bud-svg,.sparkle-twinkle,.radar-ring,.lamp-flame,.lamp-beam{animation:none}
+  .js .reveal,.js .hero .rise,.js .env-stage .letter-el,.js .arch-flower{opacity:1;transform:none;filter:none;transition:none}
+  .hero h1,.scroll svg,.fl svg,.sec-bouquet svg,.seal-pulse,.env-seal-pulse,.bud-svg,.sparkle-twinkle,.radar-ring,.lamp-bulb-glow,.lamp-beam{animation:none}
   .arch-draw,.arch-draw-2{stroke-dashoffset:0;transition:none}
   .sep i,.sep svg{transition:none;transform:none}
 }
@@ -1246,6 +1312,86 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
       <circle cx="28" cy="4" r="1.8" fill="var(--gold-l)"/>
       <circle cx="4" cy="28" r="1.8" fill="var(--gold-l)"/>
     </symbol>
+
+    <!-- Warm Translucent Opal-Glass Pendant Lamp Gradients -->
+    <linearGradient id="pendantShadeGrad" x1="18%" y1="0%" x2="84%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity=".98"/>
+      <stop offset="48%" stop-color="#FAF3E6" stop-opacity=".95"/>
+      <stop offset="82%" stop-color="#F2DFB8" stop-opacity=".94"/>
+      <stop offset="100%" stop-color="#E2C080" stop-opacity=".96"/>
+    </linearGradient>
+    <radialGradient id="bulbGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFDF8" stop-opacity="1"/>
+      <stop offset="35%" stop-color="#FFF0B8" stop-opacity=".9"/>
+      <stop offset="70%" stop-color="#E8C26E" stop-opacity=".35"/>
+      <stop offset="100%" stop-color="#E8C26E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- Lush Violet & Blanc Cassé Floral Cluster (Accents for Cards, Envelope & Corners) -->
+    <symbol id="floral-cluster" viewBox="0 0 180 160">
+      <!-- Whisper-thin gold tendrils -->
+      <g fill="none" stroke="var(--gold)" stroke-linecap="round" opacity=".68">
+        <path d="M24 134 C54 112 96 102 158 106" stroke-width="1.2"/>
+        <path d="M24 134 C38 94 42 56 36 18" stroke-width="1.2"/>
+        <path d="M98 104 C112 88 128 80 144 76" stroke-width="1"/>
+      </g>
+      <!-- Tapered violet-sage leaves -->
+      <g fill="url(#leafGrad)" opacity=".88">
+        <path d="M62 118 C78 96 106 90 120 104 C102 118 78 124 62 118 Z"/>
+        <path d="M98 112 C114 126 138 130 152 118 C134 108 114 106 98 112 Z" opacity=".78"/>
+        <path d="M38 92 C22 76 22 48 36 34 C48 54 48 76 38 92 Z"/>
+        <path d="M46 68 C64 56 76 36 70 20 C54 32 44 50 46 68 Z" opacity=".76"/>
+      </g>
+      <!-- Ivory & gold pearl accents -->
+      <g fill="var(--gold-l)">
+        <circle cx="158" cy="106" r="2.8"/>
+        <circle cx="144" cy="76" r="2.3"/>
+        <circle cx="36" cy="18" r="2.6"/>
+      </g>
+      <g fill="#FCFBF9" stroke="var(--line)" stroke-width=".6">
+        <circle cx="136" cy="130" r="3.4"/>
+        <circle cx="146" cy="124" r="2.5"/>
+        <circle cx="62" cy="40" r="3"/>
+      </g>
+      <!-- Delicate lilac bud -->
+      <g transform="translate(124 88) rotate(56)">
+        <path d="M0 14 C-7 7 -6 -5 0 -12 C6 -5 7 7 0 14 Z" fill="url(#petalFront)"/>
+        <path d="M0 14 C-8 10 -8 3 -4 -2 C-2 5 -1 10 0 14 Z" fill="var(--sage)"/>
+        <path d="M0 14 C8 10 8 3 4 -2 C2 5 1 10 0 14 Z" fill="var(--sage)"/>
+      </g>
+      <!-- Focal sculpted garden roses -->
+      <use href="#rose-bloom" x="56" y="70" width="60" height="60"/>
+      <use href="#rose-bloom" x="18" y="42" width="52" height="52"/>
+      <use href="#rose-bloom" x="4" y="76" width="84" height="84"/>
+    </symbol>
+
+    <!-- Symmetrical Horizontal Floral Crown Swag (For Cards & Top Garlands) -->
+    <symbol id="floral-crown" viewBox="0 0 280 78">
+      <!-- Graceful arching gold vines -->
+      <g fill="none" stroke="var(--gold)" stroke-linecap="round" opacity=".74">
+        <path d="M18 48 C68 24 106 20 140 34 C174 20 212 24 262 48" stroke-width="1.3"/>
+        <path d="M44 54 C84 36 112 34 140 42 C168 34 196 36 236 54" stroke-width=".95" opacity=".65"/>
+      </g>
+      <!-- Left & right tapered leaves -->
+      <g fill="url(#leafGrad)" opacity=".86">
+        <path d="M52 38 C68 22 92 20 104 32 C86 42 66 44 52 38 Z"/>
+        <path d="M228 38 C212 22 188 20 176 32 C194 42 214 44 228 38 Z"/>
+        <path d="M74 44 C90 54 110 54 122 44 C106 36 88 36 74 44 Z" opacity=".75"/>
+        <path d="M206 44 C190 54 170 54 158 44 C174 36 192 36 206 44 Z" opacity=".75"/>
+      </g>
+      <!-- Tiny pearls & buds -->
+      <g fill="var(--gold-l)">
+        <circle cx="18" cy="48" r="2.6"/><circle cx="262" cy="48" r="2.6"/>
+        <circle cx="38" cy="36" r="2"/><circle cx="242" cy="36" r="2"/>
+      </g>
+      <g fill="#FCFBF9" stroke="var(--line)" stroke-width=".6">
+        <circle cx="48" cy="52" r="3"/><circle cx="232" cy="52" r="3"/>
+      </g>
+      <!-- Trio of sculpted roses -->
+      <use href="#rose-bloom" x="74" y="16" width="46" height="46"/>
+      <use href="#rose-bloom" x="160" y="16" width="46" height="46"/>
+      <use href="#rose-bloom" x="108" y="4" width="64" height="64"/>
+    </symbol>
   </defs>
 </svg>
 
@@ -1264,9 +1410,11 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
 <div class="cover" id="cover" role="dialog" aria-modal="true" aria-label="Wedding invitation cover">
   <div class="cover-door left">
     <svg class="cover-sprig" viewBox="0 0 340 340" aria-hidden="true"><use href="#botanical-bouquet"/></svg>
+    <svg class="cover-cluster" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
   </div>
   <div class="cover-door right">
     <svg class="cover-sprig" viewBox="0 0 340 340" aria-hidden="true"><use href="#botanical-bouquet"/></svg>
+    <svg class="cover-cluster" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
   </div>
   <div class="cover-frame" aria-hidden="true"></div>
 
@@ -1350,6 +1498,8 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
 
   <!-- Unified Hero Stage: locks the SVG arch and typography strictly together -->
   <div class="hero-stage">
+    <svg class="arch-flower af-tr" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
+    <svg class="arch-flower af-bl" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
     <svg class="hero-arch" viewBox="0 0 520 580" fill="none" aria-hidden="true">
       <path class="arch-draw" d="M24 552 V216 C24 102 118 32 260 32 C402 32 496 102 496 216 V552 Z" stroke="var(--gold)" stroke-width="1.5" opacity=".76"/>
       <path class="arch-draw-2" d="M40 536 V218 C40 116 128 50 260 50 C392 50 480 116 480 218 V536 Z" stroke="var(--line)" stroke-width="1.2" opacity=".82"/>
@@ -1391,14 +1541,20 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
        COUPLE SECTION — INTERACTIVE 3D ENVELOPE THAT OPENS TO REVEAL THE LETTER
        ======================================================================== -->
   <section class="block" id="names">
-    <div class="side-leaf s-left" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
-    <div class="side-leaf s-right" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
+    <div class="sec-bouquet sb-tl" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+    <div class="sec-bouquet sb-br" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+    <div class="sec-cluster sc-tr" aria-hidden="true"><svg viewBox="0 0 180 160"><use href="#floral-cluster"/></svg></div>
+    <div class="sec-cluster sc-bl" aria-hidden="true"><svg viewBox="0 0 180 160"><use href="#floral-cluster"/></svg></div>
 
     <div class="sep reveal" data-sep>
       <i></i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#divider-crest"/></svg><i></i>
     </div>
 
     <div class="env-stage reveal" id="env-stage">
+      <!-- Violet floral clusters cradling the bottom corners of the wedding letter -->
+      <svg class="env-bloom eb-l" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
+      <svg class="env-bloom eb-r" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
+
       <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-controls="couple-card" aria-label="Open wedding letter">
         <!-- Envelope back wall & gold botanical inner liner -->
         <div class="env-back" aria-hidden="true">
@@ -1486,10 +1642,10 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
   </section>
 
   <!-- ========================================================================
-       SAVE THE DATE SECTION — HANGING OSCILLATING LAMP ILLUMINATING THE COUNTER
+       SAVE THE DATE SECTION — HANGING OSCILLATING PENDANT LAMP & FLORAL GARLANDS
        ======================================================================== -->
   <section class="block date-stage" id="date">
-    <!-- Top Ceiling Gold Festoon Garland -->
+    <!-- Top Ceiling Gold Festoon Garland with Floral Touches -->
     <svg class="date-swag" viewBox="0 0 960 100" fill="none" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
       <path d="M0 4 Q160 66 320 12 Q400 44 480 6 Q560 44 640 12 Q800 66 960 4" stroke="var(--gold)" stroke-width="1.4" opacity=".72"/>
       <path d="M0 10 Q160 80 320 20 Q400 54 480 12 Q560 54 640 20 Q800 80 960 10" stroke="var(--gold-l)" stroke-width="1" stroke-dasharray="3 6" opacity=".68"/>
@@ -1498,73 +1654,82 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
         <circle cx="400" cy="34" r="2.2"/><circle cx="560" cy="34" r="2.2"/>
         <circle cx="640" cy="18" r="2.6"/><circle cx="800" cy="44" r="3"/>
       </g>
-      <!-- Ornate Brass Ceiling Canopy where the lamp wire begins -->
+      <use href="#rose-bloom" x="298" y="-2" width="44" height="44" opacity=".88"/>
+      <use href="#rose-bloom" x="618" y="-2" width="44" height="44" opacity=".88"/>
+      <use href="#rose-bloom" x="142" y="24" width="36" height="36" opacity=".82"/>
+      <use href="#rose-bloom" x="782" y="24" width="36" height="36" opacity=".82"/>
+      <!-- Sleek Brass Ceiling Rosette where the pendant lamp cord begins -->
       <path d="M454 0 H506 C503 10 494 15 480 15 C466 15 457 10 454 0 Z" fill="url(#brassGrad)"/>
       <circle cx="480" cy="15" r="4" fill="var(--gold-l)"/>
     </svg>
 
-    <!-- Flanking Crescent & Twinkling Evening Stars -->
+    <!-- Flanking Corner Floral Bouquets & Soft Twinkling Fairy Lights -->
+    <div class="sec-bouquet sb-tl" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+    <div class="sec-bouquet sb-tr" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+    <div class="sec-bouquet sb-bl" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+    <div class="sec-bouquet sb-br" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+
     <svg class="lamp-stars" viewBox="0 0 620 120" fill="none" aria-hidden="true">
-      <path d="M98 30 C84 32 74 44 76 58 C78 72 90 81 103 79 C93 84 80 80 73 70 C66 58 70 43 81 35 C86 31 92 29 98 30 Z" fill="var(--gold)" opacity=".82"/>
       <g class="sparkle-twinkle" fill="var(--gold)">
         <path d="M138 22 L140 28 L146 30 L140 32 L138 38 L136 32 L130 30 L136 28 Z"/>
       </g>
       <g class="sparkle-twinkle d2" fill="var(--gold-l)">
         <path d="M518 34 L520 40 L526 42 L520 44 L518 50 L516 44 L510 42 L516 40 Z"/>
       </g>
-      <g class="sparkle-twinkle" fill="var(--gold)" opacity=".75">
+      <g class="sparkle-twinkle" fill="var(--gold)" opacity=".78">
         <path d="M478 16 L479.4 20.6 L484 22 L479.4 23.4 L478 28 L476.6 23.4 L472 22 L476.6 20.6 Z"/>
       </g>
-      <circle cx="164" cy="64" r="2" fill="var(--gold)" opacity=".65"/>
+      <g class="sparkle-twinkle d2" fill="var(--gold-l)" opacity=".78">
+        <path d="M98 44 L99.4 48.6 L104 50 L99.4 51.4 L98 56 L96.6 51.4 L92 50 L96.6 48.6 Z"/>
+      </g>
+      <circle cx="168" cy="64" r="2.2" fill="var(--gold)" opacity=".65"/>
       <circle cx="456" cy="72" r="2.2" fill="var(--gold-l)" opacity=".65"/>
-      <circle cx="548" cy="74" r="1.8" fill="var(--sage)" opacity=".6"/>
     </svg>
 
-    <!-- Hanging Oscillating Pendant Lamp (Wire starts from top:0 of #date) -->
+    <!-- Hanging Oscillating Fluted Opal-Glass Pendant Lamp (Wire starts from top:0) -->
     <div class="lamp-pendulum" id="lamp-pendulum">
       <div class="lamp-beam" aria-hidden="true"></div>
-      <button type="button" class="lamp-btn" id="lamp-btn" aria-label="Swing lantern">
-        <svg class="lamp-svg" viewBox="0 0 140 216" fill="none" aria-hidden="true">
-          <!-- Hanging Braided Brass Wire starting right from top edge (y=0) -->
-          <line x1="70" y1="0" x2="70" y2="82" stroke="url(#brassGrad)" stroke-width="2.4"/>
-          <line x1="70" y1="6" x2="70" y2="80" stroke="#FCFBF9" stroke-width=".7" stroke-dasharray="4 5" opacity=".65"/>
-          <circle cx="70" cy="87" r="6" stroke="url(#brassGrad)" stroke-width="2.2"/>
-          <circle cx="70" cy="96" r="3" fill="var(--gold)"/>
+      <button type="button" class="lamp-btn" id="lamp-btn" aria-label="Swing pendant lamp">
+        <svg class="lamp-svg" viewBox="0 0 160 198" fill="none" aria-hidden="true">
+          <!-- Hanging Braided Gold Cord starting right at top edge (y=0) -->
+          <line x1="80" y1="0" x2="80" y2="86" stroke="url(#brassGrad)" stroke-width="2.4"/>
+          <line x1="80" y1="6" x2="80" y2="84" stroke="#FCFBF9" stroke-width=".7" stroke-dasharray="4 5" opacity=".7"/>
 
-          <!-- Ornate Domed Filigree Lantern Crown -->
-          <path d="M70 98 C56 104 46 112 42 122 H98 C94 112 84 104 70 98 Z" fill="url(#brassGrad)"/>
-          <path d="M36 122 H104 L100 128 H40 Z" fill="url(#brassGrad)"/>
-          <g fill="#FFF7DF" opacity=".82">
-            <circle cx="58" cy="116" r="1.6"/>
-            <circle cx="70" cy="113" r="1.8"/>
-            <circle cx="82" cy="116" r="1.6"/>
+          <!-- Sleek Brass Neck & Socket Collar -->
+          <circle cx="80" cy="88" r="4.2" fill="url(#brassGrad)"/>
+          <path d="M72 92 H88 L91 106 H69 Z" fill="url(#brassGrad)"/>
+          <rect x="65" y="105" width="30" height="5" rx="2.5" fill="url(#brassGrad)"/>
+
+          <!-- Soft Radiant Warm Halo behind the Glass Bell Shade -->
+          <circle class="lamp-bulb-glow" cx="80" cy="158" r="52" fill="url(#bulbGlow)" opacity=".68"/>
+
+          <!-- Scalloped Fluted Opal-Glass Bell Pendant Shade -->
+          <path d="M67 110 C42 114 26 132 22 158 Q51 168 80 168 Q109 168 138 158 C134 132 118 114 93 110 Z" fill="url(#pendantShadeGrad)" stroke="url(#brassGrad)" stroke-width="1.8"/>
+          <!-- Delicate Vertical Glass Fluting Lines -->
+          <path d="M73 110 C56 118 46 136 44 163" stroke="#B69459" stroke-width="1" opacity=".48"/>
+          <path d="M87 110 C104 118 114 136 116 163" stroke="#B69459" stroke-width="1" opacity=".48"/>
+          <path d="M80 110 V168" stroke="#B69459" stroke-width="1" opacity=".4"/>
+          <path d="M68 111 C48 118 35 135 32 160" stroke="#FFFFFF" stroke-width="1.3" opacity=".65"/>
+
+          <!-- Delicate Scalloped Gold Rim at the Mouth of the Shade -->
+          <path d="M22 158 Q36.5 166 51 162 Q65.5 170 80 165 Q94.5 170 109 162 Q123.5 166 138 158" stroke="url(#brassGrad)" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+          <!-- Warm Glowing Opal Edison Bulb Peeking from Inside -->
+          <ellipse cx="80" cy="164" rx="22" ry="7" fill="#FFF3C8" opacity=".88"/>
+          <g class="lamp-bulb-glow">
+            <circle cx="80" cy="169" r="10.5" fill="#FFFDF6" stroke="#F0CC7A" stroke-width="1"/>
+            <path d="M76.5 166 Q80 173 83.5 166" stroke="#E2AD46" stroke-width="1.3" fill="none" stroke-linecap="round"/>
           </g>
 
-          <!-- Warm Glowing Lantern Halo behind Glass -->
-          <circle cx="70" cy="156" r="46" fill="url(#lampGlassGrad)" opacity=".32"/>
-
-          <!-- Faceted Warm Glass Lantern Body -->
-          <path d="M43 128 L38 176 L70 192 L102 176 L97 128 Z" fill="url(#lampGlassGrad)" stroke="url(#brassGrad)" stroke-width="2"/>
-          <!-- Delicate Arched Moroccan Filigree Window Ribs -->
-          <path d="M54 128 L52 182 M86 128 L88 182" stroke="url(#brassGrad)" stroke-width="1.5" opacity=".85"/>
-          <path d="M53 154 C53 140 62 134 70 131 C78 134 87 140 87 154 V178 H53 Z" stroke="url(#brassGrad)" stroke-width="1.4" opacity=".82"/>
-          <path d="M41 154 C44 143 49 138 53 136 M99 154 C96 143 91 138 87 136" stroke="url(#brassGrad)" stroke-width="1.15" opacity=".75"/>
-
-          <!-- Inner Flickering Candle Flame -->
-          <g class="lamp-flame">
-            <path d="M70 144 C76 153 77 163 70 169 C63 163 64 153 70 144 Z" fill="#FFFDF6"/>
-            <path d="M70 150 C73.5 156 74 162 70 166 C66 162 66.5 156 70 150 Z" fill="#FFE082"/>
+          <!-- Delicate Floral Corsage Perched on the Brass Collar -->
+          <g fill="url(#leafGrad)" opacity=".92">
+            <path d="M70 104 C58 98 48 100 42 108 C54 112 64 110 70 104 Z"/>
+            <path d="M90 104 C102 98 112 100 118 108 C106 112 96 110 90 104 Z"/>
           </g>
-
-          <!-- Bottom Brass Cup & Hanging Finial Tassel -->
-          <path d="M38 176 H102 L94 185 L70 196 L46 185 Z" fill="url(#brassGrad)"/>
-          <line x1="70" y1="196" x2="70" y2="210" stroke="url(#brassGrad)" stroke-width="1.8"/>
-          <circle cx="70" cy="211" r="3.6" fill="url(#brassGrad)"/>
+          <use href="#rose-bloom" x="63" y="88" width="34" height="34"/>
         </svg>
       </button>
     </div>
-
-    <div class="side-leaf s-right" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
 
     <h2 class="reveal" data-t="dateTitle"></h2>
     <p class="date-big reveal zoom" id="d-text" style="--d:.1s"></p>
@@ -1586,14 +1751,17 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
        VENUE SECTION (Ornate Arch, Botanical Sprigs, Pulsing Map Pin & Calendar)
        ======================================================================== -->
   <section class="block" id="place">
-    <div class="side-leaf s-left" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
-    <div class="side-leaf s-right" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
+    <div class="sec-bouquet sb-tl" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+    <div class="sec-bouquet sb-br" aria-hidden="true"><svg viewBox="0 0 340 340"><use href="#botanical-bouquet"/></svg></div>
+    <div class="sec-cluster sc-tr" aria-hidden="true"><svg viewBox="0 0 180 160"><use href="#floral-cluster"/></svg></div>
+    <div class="sec-cluster sc-bl" aria-hidden="true"><svg viewBox="0 0 180 160"><use href="#floral-cluster"/></svg></div>
 
     <div class="sep reveal" data-sep>
       <i></i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#divider-crest"/></svg><i></i>
     </div>
 
     <div class="invite-card reveal">
+      <svg class="card-floral-crown" viewBox="0 0 280 78" aria-hidden="true"><use href="#floral-crown"/></svg>
       <svg class="corner-orn c-tl" aria-hidden="true"><use href="#filigree-corner"/></svg>
       <svg class="corner-orn c-tr" aria-hidden="true"><use href="#filigree-corner"/></svg>
       <svg class="corner-orn c-bl" aria-hidden="true"><use href="#filigree-corner"/></svg>
@@ -1641,6 +1809,8 @@ footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;displa
 </main>
 
 <footer>
+  <svg class="foot-flower ff-l" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
+  <svg class="foot-flower ff-r" viewBox="0 0 180 160" aria-hidden="true"><use href="#floral-cluster"/></svg>
   <!-- Ornate Botanical Laurel & Rose Crest -->
   <svg class="foot-wreath reveal zoom" viewBox="0 0 240 84" fill="none" aria-hidden="true">
     <path d="M22 46 C46 58 76 58 98 44" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"/>
