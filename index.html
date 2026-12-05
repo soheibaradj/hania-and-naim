@@ -77,6 +77,7 @@ html[lang="ar"] body{
 html[lang="ar"] .small,
 html[lang="ar"] .amp,
 html[lang="ar"] .cover-kicker,
+html[lang="ar"] .env-sub,
 html[lang="ar"] footer{
   font-style:normal;
   font-weight:400;
@@ -99,7 +100,8 @@ html[lang="ar"] .btn,
 html[lang="ar"] .seal-cta,
 html[lang="ar"] .btn-petals,
 html[lang="ar"] .scroll,
-html[lang="ar"] .cd-lbl{
+html[lang="ar"] .cd-lbl,
+html[lang="ar"] .env-hint{
   font-family:var(--sans);
   font-weight:400;
   text-transform:none;
@@ -160,7 +162,9 @@ html[lang="ar"] .cd-lbl{
 .btn:focus-visible,
 .seal-btn:focus-visible,
 .crest-btn:focus-visible,
-.btn-petals:focus-visible{
+.btn-petals:focus-visible,
+.envelope:focus-visible,
+.lamp-btn:focus-visible{
   outline:2px solid var(--gold);
   outline-offset:3px;
 }
@@ -504,7 +508,7 @@ body.ready .hero .rise{opacity:1;transform:none;filter:none}
 @keyframes bob{50%{transform:translateY(5px)}}
 
 /* ==========================================================================
-   3. CONTENT SECTIONS, CARDS, ORNAMENTS & COUNTDOWN
+   3. CONTENT SECTIONS, INTERACTIVE LETTER ENVELOPE & OSCILLATING LAMP
    ========================================================================== */
 section.block{
   padding:clamp(4rem, 9vw, 6.2rem) max(1.25rem, calc((100% - 46rem) / 2));
@@ -512,11 +516,10 @@ section.block{
   position:relative;
   overflow:hidden;
 }
-section.alt{background:linear-gradient(180deg,var(--beige-2) 0%,#E5D7BC 50%,var(--beige-2) 100%)}
 
 .side-leaf{
   position:absolute;width:clamp(140px,22vw,250px);
-  opacity:.2;pointer-events:none;z-index:0;
+  opacity:.22;pointer-events:none;z-index:0;
 }
 .side-leaf.s-left{top:1.5rem;inset-inline-start:-3.5rem}
 .side-leaf.s-right{bottom:1.5rem;inset-inline-end:-3.5rem;transform:rotate(180deg)}
@@ -525,7 +528,7 @@ section.alt{background:linear-gradient(180deg,var(--beige-2) 0%,#E5D7BC 50%,var(
 .sep{
   display:flex;align-items:center;justify-content:center;
   gap:1rem;margin:0 auto 2.2rem;max-width:18rem;
-  position:relative;z-index:1;
+  position:relative;z-index:2;
 }
 .sep i{
   flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
@@ -542,14 +545,206 @@ section.alt{background:linear-gradient(180deg,var(--beige-2) 0%,#E5D7BC 50%,var(
 .sep.in i{transform:scaleX(1)}
 .sep.in svg{transform:none}
 
+/* --------------------------------------------------------------------------
+   3A. INTERACTIVE 3D LUXURY WEDDING ENVELOPE (#names)
+   -------------------------------------------------------------------------- */
+.env-stage{
+  position:relative;z-index:2;
+  width:min(100%, 540px);
+  margin:.6rem auto 0;
+  padding-top:0;
+  perspective:1300px;
+  transition:padding-top .75s cubic-bezier(.22, 1, .36, 1);
+}
+.env-stage.is-opening{padding-top:clamp(54px, 12vw, 92px)}
+.env-stage.is-extracted{padding-top:clamp(34px, 7vw, 54px)}
+
+.envelope{
+  position:relative;
+  width:100%;
+  min-height:clamp(255px, 60vw, 315px);
+  cursor:pointer;
+  border-radius:16px;
+  transition:transform .4s cubic-bezier(.2,.9,.3,1.2);
+}
+.env-stage:not(.is-opening) .envelope:hover{transform:translateY(-4px)}
+.env-stage.is-opening .envelope{cursor:default}
+
+/* Back wall & patterned gold botanical inner liner */
+.env-back{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:clamp(255px, 60vw, 315px);
+  border-radius:16px;
+  background:linear-gradient(160deg,#E6D7BC 0%,#D8C4A3 100%);
+  border:1px solid var(--line);
+  box-shadow:0 22px 48px rgba(58,49,38,.13);
+  overflow:hidden;
+  z-index:1;
+  transition:opacity .75s ease,transform .85s cubic-bezier(.22,1,.36,1);
+}
+.env-liner{
+  position:absolute;inset:8px;
+  border-radius:11px;
+  background:radial-gradient(circle at 50% 45%,#F7EFE2 0%,#ECDFC8 100%);
+  border:1px solid rgba(184,146,74,.38);
+  overflow:hidden;
+}
+.env-liner svg{width:100%;height:100%;display:block;opacity:.62}
+.env-stage.is-extracted .env-back{
+  transform:translateY(14px) scale(.97);
+  opacity:.72;
+}
+
+/* Top triangular flap (3D hinge at the top edge of the envelope) */
+.env-flap-top{
+  position:absolute;
+  left:0;right:0;
+  top:0;
+  height:clamp(142px, 34vw, 178px);
+  z-index:8;
+  transform-origin:50% 0%;
+  transform:rotateX(0deg);
+  transition:transform .72s cubic-bezier(.4, 0, .2, 1),opacity .55s ease;
+  pointer-events:none;
+  filter:drop-shadow(0 8px 14px rgba(58,49,38,.12));
+}
+.env-flap-top svg{width:100%;height:100%;display:block}
+.env-stage:not(.is-opening) .envelope:hover .env-flap-top{
+  transform:rotateX(16deg);
+}
+.env-stage.is-opening .env-flap-top{
+  transform:rotateX(176deg);
+  filter:drop-shadow(0 -4px 10px rgba(58,49,38,.08));
+}
+.env-stage.is-rising .env-flap-top{z-index:2}
+.env-stage.is-extracted .env-flap-top{
+  z-index:1;
+  opacity:.58;
+  transform:rotateX(176deg) scaleY(.76);
+}
+
+/* Letter card slot: tucked inside pocket initially, rises UP out of the pocket, then settles forward */
+.env-letter-wrap{
+  position:relative;
+  z-index:4;
+  width:92%;
+  margin:0 auto;
+  max-height:clamp(225px, 53vw, 280px);
+  overflow:hidden;
+  border-radius:20px;
+  transform:translateY(18px) scale(.94);
+  opacity:.95;
+  transition:
+    transform .82s cubic-bezier(.22, 1, .36, 1),
+    max-height .92s cubic-bezier(.22, 1, .36, 1),
+    opacity .5s ease,
+    box-shadow .6s ease;
+}
+.env-stage.is-rising .env-letter-wrap{
+  transform:translateY(-64px) scale(.97);
+  max-height:420px;
+  opacity:1;
+}
+.env-stage.is-extracted .env-letter-wrap{
+  z-index:10;
+  width:100%;
+  max-height:980px;
+  overflow:visible;
+  transform:translateY(0) scale(1);
+  opacity:1;
+}
+
+/* Front folded pocket (left, right & bottom flaps + embossed wax seal) */
+.env-pocket{
+  position:absolute;
+  left:0;right:0;bottom:0;
+  height:clamp(255px, 60vw, 315px);
+  z-index:6;
+  border-radius:16px;
+  overflow:hidden;
+  pointer-events:none;
+  transition:opacity .75s ease,transform .85s cubic-bezier(.22,1,.36,1);
+}
+.env-pocket-svg{width:100%;height:100%;display:block}
+.env-stage.is-extracted .env-pocket{
+  opacity:.24;
+  transform:translateY(22px) scale(.96);
+}
+
+/* Wax seal & call-to-action perched on the envelope flap */
+.env-front-ui{
+  position:absolute;
+  inset:0;
+  z-index:9;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding-top:clamp(1.2rem, 3.5vw, 2rem);
+  gap:.55rem;
+  pointer-events:none;
+  transition:opacity .4s ease,transform .45s ease;
+}
+.env-stage.is-opening .env-front-ui{
+  opacity:0;
+  transform:scale(1.18) translateY(-10px);
+}
+.env-seal-wrap{
+  position:relative;
+  width:clamp(68px, 16vw, 84px);
+  height:clamp(68px, 16vw, 84px);
+  display:grid;place-items:center;
+  transition:transform .35s cubic-bezier(.2,.9,.3,1.25);
+}
+.env-stage:not(.is-opening) .envelope:hover .env-seal-wrap{
+  transform:scale(1.1) rotate(5deg);
+}
+.env-seal-pulse{
+  position:absolute;inset:-6px;border-radius:50%;
+  border:1.5px solid var(--gold-l);
+  animation:sealPulse 2.6s ease-out infinite;
+}
+.env-seal-svg{
+  width:100%;height:100%;display:block;
+  filter:drop-shadow(0 8px 16px rgba(58,49,38,.22));
+}
+.env-sub{
+  font-family:var(--serif);font-style:italic;
+  font-size:clamp(.98rem, 3vw, 1.18rem);
+  color:var(--sage-d);margin:0;
+}
+.env-hint{
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.48rem 1.2rem;border-radius:999px;
+  border:1px solid var(--gold);
+  background:rgba(244,236,221,.92);
+  color:var(--ink);font-size:.86rem;font-weight:400;letter-spacing:.03em;
+  box-shadow:0 6px 18px rgba(58,49,38,.09);
+  transition:background .25s,color .25s,border-color .25s;
+}
+.env-stage:not(.is-opening) .envelope:hover .env-hint{
+  background:var(--sage-d);color:#F4ECDD;border-color:var(--sage-d);
+}
+
+/* Staggered reveal of the Bride & Groom card content as the letter emerges */
+.js .env-stage .letter-el{
+  opacity:0;transform:translateY(18px);filter:blur(4px);
+  transition:opacity .75s ease,transform .85s cubic-bezier(.2,.7,.2,1),filter .75s ease;
+  transition-delay:var(--ld, 0s);
+}
+.js .env-stage .letter-el.from-l{transform:translateX(-40px)}
+.js .env-stage .letter-el.from-r{transform:translateX(40px)}
+.js .env-stage .letter-el.zoom{transform:scale(.88)}
+.js .env-stage.is-extracted .letter-el{
+  opacity:1;transform:none;filter:none;
+}
+
 /* Framed Invitation Card */
 .invite-card{
   position:relative;z-index:1;
-  background:rgba(244,236,221,.84);
+  background:linear-gradient(175deg,#F8F2E6 0%,var(--card) 58%,#EFE4D0 100%);
   border:1px solid var(--line);
   border-radius:20px;
-  padding:clamp(2.4rem, 6vw, 3.8rem) clamp(1.5rem, 5vw, 3rem);
-  box-shadow:0 18px 46px rgba(58,49,38,.07),inset 0 0 0 6px rgba(244,236,221,.65);
+  padding:clamp(2.3rem, 6vw, 3.6rem) clamp(1.4rem, 5vw, 3rem);
+  box-shadow:0 20px 50px rgba(58,49,38,.09),inset 0 0 0 6px rgba(244,236,221,.7);
 }
 .corner-orn{
   position:absolute;width:44px;height:44px;pointer-events:none;opacity:.85;
@@ -561,7 +756,7 @@ section.alt{background:linear-gradient(180deg,var(--beige-2) 0%,#E5D7BC 50%,var(
 
 /* Custom Section Icons */
 .sec-icon{width:96px;height:72px;display:block;margin:0 auto 1rem}
-.sec-icon-wide{width:116px;height:90px;display:block;margin:0 auto .9rem}
+.sec-icon-wide{width:128px;height:96px;display:block;margin:0 auto .9rem}
 
 .sparkle-twinkle{
   transform-box:fill-box;transform-origin:center;
@@ -587,7 +782,7 @@ h2{
   font-family:var(--serif);font-weight:400;
   font-size:clamp(1.85rem,5vw,2.65rem);
   margin:0 0 1.4rem;line-height:1.3;color:var(--ink);
-  position:relative;z-index:1;
+  position:relative;z-index:2;
 }
 .names{
   display:flex;flex-direction:column;align-items:center;gap:.15rem;
@@ -604,17 +799,113 @@ h2{
   margin:1.5rem auto 0;font-size:1.02rem;
 }
 
-/* Date & Live 4-Unit Countdown */
+/* --------------------------------------------------------------------------
+   3B. SAVE THE DATE SECTION WITH HANGING OSCILLATING PENDANT LAMP (#date)
+   -------------------------------------------------------------------------- */
+section.date-stage{
+  --light-x:50%;
+  background:radial-gradient(ellipse at 50% 18%,#E7DBC5 0%,#D8C5A3 56%,#CBB38B 100%);
+  box-shadow:inset 0 22px 54px rgba(58,49,38,.13),inset 0 -22px 46px rgba(58,49,38,.11);
+  padding-top:clamp(12.2rem, 27vw, 15.2rem);
+  padding-bottom:clamp(4.4rem, 9vw, 6.4rem);
+}
+
+/* Sweeping warm candlelight ambient wash across the day counter */
+.date-stage::before{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(
+    ellipse 54% 64% at var(--light-x) 44%,
+    rgba(255,246,214,.56) 0%,
+    rgba(246,217,148,.22) 38%,
+    rgba(216,181,108,0) 76%
+  );
+  transition:opacity .3s ease;
+}
+
+/* Decorative top ceiling festoon garland anchored at top:0 */
+.date-swag{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:min(100%, 960px);height:clamp(62px, 12vw, 96px);
+  pointer-events:none;z-index:2;opacity:.85;
+}
+
+/* Flanking starry evening ornaments beside the hanging lamp */
+.lamp-stars{
+  position:absolute;top:clamp(3.2rem, 8vw, 5.2rem);left:50%;transform:translateX(-50%);
+  width:min(94vw, 620px);height:120px;
+  pointer-events:none;z-index:2;
+}
+
+/* Hanging Pendant Lamp Pendulum — wire starts right at top:0 of #date */
+.lamp-pendulum{
+  position:absolute;
+  top:0;left:50%;
+  transform:translateX(-50%) rotate(0deg);
+  transform-origin:50% 0%;
+  z-index:4;
+  display:flex;flex-direction:column;align-items:center;
+  pointer-events:none;
+  will-change:transform;
+}
+.lamp-btn{
+  position:relative;
+  background:transparent;border:0;padding:0;margin:0;
+  cursor:pointer;pointer-events:auto;
+  display:flex;flex-direction:column;align-items:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.lamp-svg{
+  width:clamp(108px, 24vw, 134px);
+  height:auto;display:block;overflow:visible;
+  filter:drop-shadow(0 12px 18px rgba(58,49,38,.18));
+}
+.lamp-flame{
+  transform-box:fill-box;transform-origin:50% 80%;
+  animation:flameFlicker 2.1s ease-in-out infinite alternate;
+}
+@keyframes flameFlicker{
+  0%{transform:scale(.93, .95) rotate(-2deg);opacity:.86}
+  50%{transform:scale(1.06, 1.09) rotate(1.5deg);opacity:1}
+  100%{transform:scale(.97, 1.02) rotate(-1deg);opacity:.92}
+}
+
+/* Volumetric downward golden light cone attached to the swinging lamp */
+.lamp-beam{
+  position:absolute;
+  top:clamp(142px, 31vw, 176px);
+  left:50%;transform:translateX(-50%);
+  width:clamp(300px, 84vw, 680px);
+  height:clamp(310px, 55vw, 450px);
+  pointer-events:none;
+  background:radial-gradient(
+    ellipse 52% 88% at 50% 2%,
+    rgba(255,248,220,.58) 0%,
+    rgba(255,229,158,.28) 36%,
+    rgba(232,191,106,.08) 66%,
+    rgba(232,191,106,0) 100%
+  );
+  clip-path:polygon(44% 0%, 56% 0%, 100% 100%, 0% 100%);
+  filter:blur(8px);
+  animation:beamPulse 3.4s ease-in-out infinite alternate;
+}
+@keyframes beamPulse{
+  from{opacity:.82}
+  to{opacity:1}
+}
+
+/* Date & Live 4-Unit Countdown (Dynamically Illuminated by the Lamp) */
 .date-big{
   font-family:var(--serif);
   font-size:clamp(1.9rem,5.8vw,3rem);
   margin:0;line-height:1.3;color:var(--ink);
-  position:relative;z-index:1;
+  position:relative;z-index:2;
+  text-shadow:0 1px 14px rgba(255,248,224,.55);
 }
 .time{
   color:var(--muted);margin:.45rem auto 2rem;
   font-size:1.05rem;max-width:26rem;
-  position:relative;z-index:1;
+  position:relative;z-index:2;
 }
 .countdown-grid{
   display:grid;
@@ -622,25 +913,49 @@ h2{
   justify-content:center;
   gap:clamp(.55rem, 2.2vw, 1.1rem);
   margin:0 auto;
-  position:relative;z-index:1;
+  position:relative;z-index:2;
 }
 .cd-box{
-  background:var(--card);
-  border:1px solid var(--line);
+  --lit:0;
+  position:relative;overflow:hidden;
+  background:linear-gradient(
+    180deg,
+    rgba(255,250,236, calc(.82 + var(--lit) * .18)) 0%,
+    rgba(244,236,221, .92) 100%
+  );
+  border:1px solid rgba(184,146,74, calc(.36 + var(--lit) * .58));
   border-radius:16px;
   padding:clamp(.8rem, 2.4vw, 1.15rem) .45rem;
-  box-shadow:0 8px 22px rgba(58,49,38,.06);
+  box-shadow:
+    0 8px 22px rgba(58,49,38,.08),
+    0 0 calc(8px + var(--lit) * 24px) rgba(255,226,144, calc(var(--lit) * .52)),
+    inset 0 1px 0 rgba(255,252,240, calc(.45 + var(--lit) * .55));
   display:flex;flex-direction:column;align-items:center;gap:.2rem;
+  transform:translateY(calc(var(--lit) * -2.5px));
+  transition:border-color .15s linear;
+}
+/* Soft warm top rim sheen when light passes directly overhead */
+.cd-box::before{
+  content:"";
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(
+    circle at 50% 0%,
+    rgba(255,244,196, calc(var(--lit) * .55)) 0%,
+    rgba(255,244,196,0) 74%
+  );
 }
 .cd-num{
+  position:relative;z-index:1;
   font-family:var(--serif);font-weight:500;
   font-size:clamp(1.75rem, 5.5vw, 2.55rem);
   line-height:1.05;color:var(--sage-d);
   font-variant-numeric:tabular-nums;
+  text-shadow:0 0 calc(var(--lit) * 14px) rgba(216,181,108, calc(var(--lit) * .6));
   transition:transform .2s cubic-bezier(.2,.9,.3,1.4);
 }
 .cd-num.pop{transform:scale(1.16);color:var(--gold)}
 .cd-lbl{
+  position:relative;z-index:1;
   font-size:clamp(.72rem, 2vw, .84rem);
   color:var(--muted);letter-spacing:.05em;text-transform:uppercase;
 }
@@ -649,6 +964,7 @@ h2{
   padding:.65rem 1.5rem;border:1px solid var(--line);
   background:var(--card);border-radius:999px;
   color:var(--sage-d);font-size:1.02rem;
+  position:relative;z-index:2;
 }
 
 /* Venue & Action Buttons */
@@ -683,9 +999,9 @@ footer{
   text-align:center;
   font-family:var(--serif);font-style:italic;
   font-size:1.35rem;color:var(--muted);
-  position:relative;
+  position:relative;overflow:hidden;
 }
-footer .foot-bloom{width:60px;height:60px;margin:0 auto 1rem;display:block}
+footer .foot-wreath{width:min(220px, 64vw);height:auto;margin:0 auto 1rem;display:block}
 .celebrate-wrap{margin-top:1.8rem}
 .btn-petals{
   display:inline-flex;align-items:center;gap:.5rem;
@@ -713,8 +1029,8 @@ footer .foot-bloom{width:60px;height:60px;margin:0 auto 1rem;display:block}
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .js .reveal,.js .hero .rise{opacity:1;transform:none;filter:none;transition:none}
-  .hero h1,.scroll svg,.fl svg,.seal-pulse,.bud-svg,.sparkle-twinkle,.radar-ring{animation:none}
+  .js .reveal,.js .hero .rise,.js .env-stage .letter-el{opacity:1;transform:none;filter:none;transition:none}
+  .hero h1,.scroll svg,.fl svg,.seal-pulse,.env-seal-pulse,.bud-svg,.sparkle-twinkle,.radar-ring,.lamp-flame,.lamp-beam{animation:none}
   .arch-draw,.arch-draw-2{stroke-dashoffset:0;transition:none}
   .sep i,.sep svg{transition:none;transform:none}
 }
@@ -922,6 +1238,32 @@ footer .foot-bloom{width:60px;height:60px;margin:0 auto 1rem;display:block}
       <circle cx="28" cy="4" r="1.8" fill="var(--gold-l)"/>
       <circle cx="4" cy="28" r="1.8" fill="var(--gold-l)"/>
     </symbol>
+
+    <!-- Warm Candlelit Lantern & Wax Seal Gradients -->
+    <radialGradient id="lampGlassGrad" cx="50%" cy="52%" r="52%">
+      <stop offset="0%" stop-color="#FFFDF5"/>
+      <stop offset="42%" stop-color="#FFEBA8"/>
+      <stop offset="78%" stop-color="#E5B95C"/>
+      <stop offset="100%" stop-color="#B88735"/>
+    </radialGradient>
+    <linearGradient id="brassGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C97E"/>
+      <stop offset="48%" stop-color="#B8924A"/>
+      <stop offset="100%" stop-color="#7B5D27"/>
+    </linearGradient>
+    <radialGradient id="waxGoldGrad" cx="35%" cy="30%" r="70%">
+      <stop offset="0%" stop-color="#F1D58E"/>
+      <stop offset="55%" stop-color="#C49A4B"/>
+      <stop offset="100%" stop-color="#8B6829"/>
+    </radialGradient>
+    <linearGradient id="envPaperLight" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#F7EFE2"/>
+      <stop offset="100%" stop-color="#E9DBC3"/>
+    </linearGradient>
+    <linearGradient id="envPaperMid" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#EFE3CE"/>
+      <stop offset="100%" stop-color="#DECBA9"/>
+    </linearGradient>
   </defs>
 </svg>
 
@@ -1027,10 +1369,23 @@ footer .foot-bloom{width:60px;height:60px;margin:0 auto 1rem;display:block}
   <!-- Unified Hero Stage: locks the SVG arch and typography strictly together -->
   <div class="hero-stage">
     <svg class="hero-arch" viewBox="0 0 520 580" fill="none" aria-hidden="true">
-      <path class="arch-draw" d="M24 552 V216 C24 102 118 32 260 32 C402 32 496 102 496 216 V552 Z" stroke="var(--gold)" stroke-width="1.5" opacity=".72"/>
-      <path class="arch-draw-2" d="M40 536 V218 C40 116 128 50 260 50 C392 50 480 116 480 218 V536 Z" stroke="var(--line)" stroke-width="1.2" opacity=".78"/>
-      <path class="arch-draw-2" d="M260 16 L272 32 L260 48 L248 32 Z" stroke="var(--gold)" stroke-width="1.3" fill="var(--card)"/>
-      <circle cx="260" cy="32" r="3" fill="var(--gold)"/>
+      <path class="arch-draw" d="M24 552 V216 C24 102 118 32 260 32 C402 32 496 102 496 216 V552 Z" stroke="var(--gold)" stroke-width="1.5" opacity=".76"/>
+      <path class="arch-draw-2" d="M40 536 V218 C40 116 128 50 260 50 C392 50 480 116 480 218 V536 Z" stroke="var(--line)" stroke-width="1.2" opacity=".82"/>
+      <!-- Crown diamond & filigree stars -->
+      <path class="arch-draw-2" d="M260 14 L274 32 L260 50 L246 32 Z" stroke="var(--gold)" stroke-width="1.35" fill="var(--card)"/>
+      <circle cx="260" cy="32" r="3.2" fill="var(--gold)"/>
+      <g class="sparkle-twinkle" fill="var(--gold)" opacity=".85">
+        <path d="M214 26 L215.5 30.5 L220 32 L215.5 33.5 L214 38 L212.5 33.5 L208 32 L212.5 30.5 Z"/>
+      </g>
+      <g class="sparkle-twinkle d2" fill="var(--gold-l)" opacity=".85">
+        <path d="M306 26 L307.5 30.5 L312 32 L307.5 33.5 L306 38 L304.5 33.5 L300 32 L304.5 30.5 Z"/>
+      </g>
+      <!-- Delicate bottom corner filigree accents -->
+      <path d="M40 506 Q56 506 66 520 Q52 522 40 536" stroke="var(--gold)" stroke-width="1.15" opacity=".68"/>
+      <path d="M480 506 Q464 506 454 520 Q468 522 480 536" stroke="var(--gold)" stroke-width="1.15" opacity=".68"/>
+      <circle cx="52" cy="524" r="2" fill="var(--gold)" opacity=".75"/>
+      <circle cx="468" cy="524" r="2" fill="var(--gold)" opacity=".75"/>
+      <path d="M236 536 H284 M260 530 L265 536 L260 542 L255 536 Z" stroke="var(--gold)" stroke-width="1.1" fill="var(--card)" opacity=".8"/>
     </svg>
 
     <div class="in-wrap">
@@ -1051,92 +1406,213 @@ footer .foot-bloom{width:60px;height:60px;margin:0 auto 1rem;display:block}
 
 <main>
   <!-- ========================================================================
-       COUPLE SECTION (With Intertwined Wedding Rings SVG)
+       COUPLE SECTION — INTERACTIVE 3D ENVELOPE THAT OPENS TO REVEAL THE LETTER
        ======================================================================== -->
   <section class="block" id="names">
     <div class="side-leaf s-left" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
-
-    <div class="sep reveal" data-sep>
-      <i></i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#divider-crest"/></svg><i></i>
-    </div>
-
-    <div class="invite-card reveal">
-      <svg class="corner-orn c-tl" aria-hidden="true"><use href="#filigree-corner"/></svg>
-      <svg class="corner-orn c-tr" aria-hidden="true"><use href="#filigree-corner"/></svg>
-      <svg class="corner-orn c-bl" aria-hidden="true"><use href="#filigree-corner"/></svg>
-      <svg class="corner-orn c-br" aria-hidden="true"><use href="#filigree-corner"/></svg>
-
-      <!-- Custom Intertwined Wedding Rings + Twinkling Diamond SVG -->
-      <svg class="sec-icon reveal zoom" viewBox="0 0 120 90" fill="none" aria-hidden="true">
-        <circle cx="44" cy="52" r="24" stroke="var(--gold)" stroke-width="3.2"/>
-        <circle cx="44" cy="52" r="20" stroke="var(--gold-l)" stroke-width="1" opacity=".6"/>
-        <circle cx="76" cy="52" r="24" stroke="var(--rose)" stroke-width="3.2"/>
-        <circle cx="76" cy="52" r="20" stroke="var(--rose-2)" stroke-width="1" opacity=".7"/>
-        <polygon points="44,18 52,25 44,31 36,25" fill="#F8F3E8" stroke="var(--gold)" stroke-width="1.5"/>
-        <g class="sparkle-twinkle" fill="var(--gold)">
-          <path d="M44 4 L46 11 L53 13 L46 15 L44 22 L42 15 L35 13 L42 11 Z"/>
-        </g>
-        <g class="sparkle-twinkle d2" fill="var(--gold-l)">
-          <path d="M88 18 L89.5 22.5 L94 24 L89.5 25.5 L88 30 L86.5 25.5 L82 24 L86.5 22.5 Z"/>
-        </g>
-      </svg>
-
-      <h2 class="reveal" data-t="coupleTitle"></h2>
-      <div class="names">
-        <span class="reveal from-l" id="n1"></span>
-        <span class="amp reveal zoom" data-t="and" style="--d:.18s"></span>
-        <span class="reveal from-r" id="n2" style="--d:.1s"></span>
-      </div>
-      <p class="names-note reveal" data-t="note" style="--d:.2s"></p>
-    </div>
-  </section>
-
-  <!-- ========================================================================
-       SAVE THE DATE SECTION (Crescent Moon, Stars & Live Ticking Countdown)
-       ======================================================================== -->
-  <section class="block alt" id="date">
     <div class="side-leaf s-right" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
 
     <div class="sep reveal" data-sep>
       <i></i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#divider-crest"/></svg><i></i>
     </div>
 
-    <!-- Custom Crescent Moon, Twinkling Stars & Evening Lantern Ornament SVG -->
-    <svg class="sec-icon-wide reveal zoom" viewBox="0 0 140 110" fill="none" aria-hidden="true">
-      <path d="M78 24 C63 26 52 39 54 55 C56 70 69 81 84 79 C73 84 58 80 51 68 C43 55 47 38 59 29 C65 25 72 23 78 24 Z" fill="var(--gold)" opacity=".9"/>
-      <line x1="76" y1="36" x2="76" y2="54" stroke="var(--gold)" stroke-width="1.4"/>
-      <path d="M70 54 H82 L85 62 L76 74 L67 62 Z" fill="var(--card)" stroke="var(--gold)" stroke-width="1.5"/>
-      <circle cx="76" cy="62" r="3" fill="var(--rose)"/>
+    <div class="env-stage reveal" id="env-stage">
+      <div class="envelope" id="envelope" role="button" tabindex="0" aria-expanded="false" aria-controls="couple-card" aria-label="Open wedding letter">
+        <!-- Envelope back wall & gold botanical inner liner -->
+        <div class="env-back" aria-hidden="true">
+          <div class="env-liner">
+            <svg viewBox="0 0 460 280" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="linerLattice" width="36" height="36" patternUnits="userSpaceOnUse">
+                  <path d="M18 0 L36 18 L18 36 L0 18 Z" fill="none" stroke="#B8924A" stroke-width=".6" opacity=".42"/>
+                  <circle cx="18" cy="18" r="1.5" fill="#B8924A" opacity=".45"/>
+                </pattern>
+              </defs>
+              <rect width="460" height="280" fill="url(#linerLattice)"/>
+              <use href="#rose-bloom" x="170" y="28" width="120" height="120" opacity=".28"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- 3D Top Triangular Flap -->
+        <div class="env-flap-top" aria-hidden="true">
+          <svg viewBox="0 0 460 185" preserveAspectRatio="none">
+            <path d="M2 2 H458 L244 171 C236 177 224 177 216 171 Z" fill="url(#envPaperLight)" stroke="#C9B896" stroke-width="1.6"/>
+            <path d="M18 10 H442 L240 160 C234 164 226 164 220 160 Z" fill="none" stroke="#B8924A" stroke-width="1.1" opacity=".68"/>
+          </svg>
+        </div>
+
+        <!-- The "Bride and Groom" Invitation Card tucked inside the envelope -->
+        <div class="env-letter-wrap" id="env-letter-wrap">
+          <div class="invite-card" id="couple-card">
+            <svg class="corner-orn c-tl" aria-hidden="true"><use href="#filigree-corner"/></svg>
+            <svg class="corner-orn c-tr" aria-hidden="true"><use href="#filigree-corner"/></svg>
+            <svg class="corner-orn c-bl" aria-hidden="true"><use href="#filigree-corner"/></svg>
+            <svg class="corner-orn c-br" aria-hidden="true"><use href="#filigree-corner"/></svg>
+
+            <!-- Custom Intertwined Wedding Rings + Twinkling Diamond SVG -->
+            <svg class="sec-icon letter-el zoom" style="--ld:.06s" viewBox="0 0 120 90" fill="none" aria-hidden="true">
+              <circle cx="44" cy="52" r="24" stroke="var(--gold)" stroke-width="3.2"/>
+              <circle cx="44" cy="52" r="20" stroke="var(--gold-l)" stroke-width="1" opacity=".6"/>
+              <circle cx="76" cy="52" r="24" stroke="var(--rose)" stroke-width="3.2"/>
+              <circle cx="76" cy="52" r="20" stroke="var(--rose-2)" stroke-width="1" opacity=".7"/>
+              <polygon points="44,18 52,25 44,31 36,25" fill="#F8F3E8" stroke="var(--gold)" stroke-width="1.5"/>
+              <g class="sparkle-twinkle" fill="var(--gold)">
+                <path d="M44 4 L46 11 L53 13 L46 15 L44 22 L42 15 L35 13 L42 11 Z"/>
+              </g>
+              <g class="sparkle-twinkle d2" fill="var(--gold-l)">
+                <path d="M88 18 L89.5 22.5 L94 24 L89.5 25.5 L88 30 L86.5 25.5 L82 24 L86.5 22.5 Z"/>
+              </g>
+            </svg>
+
+            <h2 class="letter-el" style="--ld:.14s" data-t="coupleTitle"></h2>
+            <div class="names">
+              <span class="letter-el from-l" style="--ld:.22s" id="n1"></span>
+              <span class="amp letter-el zoom" data-t="and" style="--ld:.32s"></span>
+              <span class="letter-el from-r" style="--ld:.26s" id="n2"></span>
+            </div>
+            <p class="names-note letter-el" data-t="note" style="--ld:.38s"></p>
+          </div>
+        </div>
+
+        <!-- Front Envelope Pocket (Left, Right & Bottom Folds) -->
+        <div class="env-pocket" aria-hidden="true">
+          <svg class="env-pocket-svg" viewBox="0 0 460 290" preserveAspectRatio="none">
+            <!-- Left & Right Triangular Folds -->
+            <polygon points="0,0 230,152 0,290" fill="url(#envPaperMid)" stroke="#C9B896" stroke-width="1.2"/>
+            <polygon points="460,0 230,152 460,290" fill="url(#envPaperMid)" stroke="#C9B896" stroke-width="1.2"/>
+            <!-- Bottom Overlapping Fold -->
+            <path d="M0 290 L212 138 C222 130 238 130 248 138 L460 290 Z" fill="url(#envPaperLight)" stroke="#C9B896" stroke-width="1.5"/>
+            <path d="M18 282 L214 148 C224 141 236 141 246 148 L442 282" fill="none" stroke="#B8924A" stroke-width="1" opacity=".55"/>
+          </svg>
+        </div>
+
+        <!-- Wax Seal & Invitation Prompt on Front of Envelope -->
+        <div class="env-front-ui">
+          <div class="env-seal-wrap" id="env-seal">
+            <span class="env-seal-pulse" aria-hidden="true"></span>
+            <svg class="env-seal-svg" viewBox="0 0 90 90" aria-hidden="true">
+              <!-- Scalloped organic wax edge -->
+              <path d="M45 6 C52 6 57 10 63 11 C70 12 75 18 78 24 C81 30 85 37 84 44 C83 51 82 58 78 64 C74 71 69 77 62 80 C55 83 50 85 43 84 C36 83 29 82 23 78 C16 74 11 68 8 60 C5 53 5 45 7 38 C9 31 11 23 16 18 C22 12 29 9 36 7 C39 6 42 6 45 6 Z" fill="url(#waxGoldGrad)"/>
+              <circle cx="45" cy="45" r="30" fill="none" stroke="#FAF4E8" stroke-width="1.1" opacity=".68"/>
+              <circle cx="45" cy="45" r="25" fill="none" stroke="#8B6829" stroke-width="1" stroke-dasharray="2.5 3" opacity=".55"/>
+              <text id="env-monogram" x="45" y="50" text-anchor="middle" fill="#FAF4E8" font-family="Cormorant Garamond, Georgia, serif" font-size="16" font-weight="600" letter-spacing=".8">H &amp; N</text>
+            </svg>
+          </div>
+          <p class="env-sub" data-t="letterFrom"></p>
+          <span class="env-hint" data-t="letterBtn"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       SAVE THE DATE SECTION — HANGING OSCILLATING LAMP ILLUMINATING THE COUNTER
+       ======================================================================== -->
+  <section class="block date-stage" id="date">
+    <!-- Top Ceiling Gold Festoon Garland -->
+    <svg class="date-swag" viewBox="0 0 960 100" fill="none" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+      <path d="M0 4 Q160 66 320 12 Q400 44 480 6 Q560 44 640 12 Q800 66 960 4" stroke="var(--gold)" stroke-width="1.4" opacity=".72"/>
+      <path d="M0 10 Q160 80 320 20 Q400 54 480 12 Q560 54 640 20 Q800 80 960 10" stroke="var(--gold-l)" stroke-width="1" stroke-dasharray="3 6" opacity=".68"/>
+      <!-- Hanging pearl drops -->
+      <g fill="var(--gold)">
+        <circle cx="160" cy="44" r="3"/><circle cx="320" cy="18" r="2.6"/>
+        <circle cx="400" cy="34" r="2.2"/><circle cx="560" cy="34" r="2.2"/>
+        <circle cx="640" cy="18" r="2.6"/><circle cx="800" cy="44" r="3"/>
+      </g>
+      <!-- Ornate Brass Ceiling Canopy where the lamp wire begins -->
+      <path d="M454 0 H506 C503 10 494 15 480 15 C466 15 457 10 454 0 Z" fill="url(#brassGrad)"/>
+      <circle cx="480" cy="15" r="4" fill="var(--gold-l)"/>
+    </svg>
+
+    <!-- Flanking Crescent & Twinkling Evening Stars -->
+    <svg class="lamp-stars" viewBox="0 0 620 120" fill="none" aria-hidden="true">
+      <!-- Delicate crescent moon on the left -->
+      <path d="M98 30 C84 32 74 44 76 58 C78 72 90 81 103 79 C93 84 80 80 73 70 C66 58 70 43 81 35 C86 31 92 29 98 30 Z" fill="var(--gold)" opacity=".82"/>
       <g class="sparkle-twinkle" fill="var(--gold)">
-        <path d="M36 26 L38 32 L44 34 L38 36 L36 42 L34 36 L28 34 L34 32 Z"/>
+        <path d="M138 22 L140 28 L146 30 L140 32 L138 38 L136 32 L130 30 L136 28 Z"/>
       </g>
       <g class="sparkle-twinkle d2" fill="var(--gold-l)">
-        <path d="M104 34 L105.5 39 L110.5 40.5 L105.5 42 L104 47 L102.5 42 L97.5 40.5 L102.5 39 Z"/>
+        <path d="M518 34 L520 40 L526 42 L520 44 L518 50 L516 44 L510 42 L516 40 Z"/>
       </g>
-      <circle cx="96" cy="64" r="2" fill="var(--gold)" opacity=".7"/>
-      <circle cx="42" cy="68" r="1.8" fill="var(--sage)" opacity=".7"/>
+      <g class="sparkle-twinkle" fill="var(--gold)" opacity=".75">
+        <path d="M478 16 L479.4 20.6 L484 22 L479.4 23.4 L478 28 L476.6 23.4 L472 22 L476.6 20.6 Z"/>
+      </g>
+      <circle cx="164" cy="64" r="2" fill="var(--gold)" opacity=".65"/>
+      <circle cx="456" cy="72" r="2.2" fill="var(--gold-l)" opacity=".65"/>
+      <circle cx="548" cy="74" r="1.8" fill="var(--sage)" opacity=".6"/>
     </svg>
+
+    <!-- Hanging Oscillating Pendant Lamp (Wire starts from top:0 of #date) -->
+    <div class="lamp-pendulum" id="lamp-pendulum">
+      <div class="lamp-beam" aria-hidden="true"></div>
+      <button type="button" class="lamp-btn" id="lamp-btn" aria-label="Swing lantern">
+        <svg class="lamp-svg" viewBox="0 0 140 216" fill="none" aria-hidden="true">
+          <!-- Hanging Braided Brass Wire starting right from top edge (y=0) -->
+          <line x1="70" y1="0" x2="70" y2="82" stroke="url(#brassGrad)" stroke-width="2.4"/>
+          <line x1="70" y1="6" x2="70" y2="80" stroke="#FAF4E8" stroke-width=".7" stroke-dasharray="4 5" opacity=".65"/>
+          <!-- Decorative Hanging Ring & Chain Loop -->
+          <circle cx="70" cy="87" r="6" stroke="url(#brassGrad)" stroke-width="2.2"/>
+          <circle cx="70" cy="96" r="3" fill="var(--gold)"/>
+
+          <!-- Ornate Domed Filigree Lantern Crown -->
+          <path d="M70 98 C56 104 46 112 42 122 H98 C94 112 84 104 70 98 Z" fill="url(#brassGrad)"/>
+          <path d="M36 122 H104 L100 128 H40 Z" fill="url(#brassGrad)"/>
+          <g fill="#FFF7DF" opacity=".82">
+            <circle cx="58" cy="116" r="1.6"/>
+            <circle cx="70" cy="113" r="1.8"/>
+            <circle cx="82" cy="116" r="1.6"/>
+          </g>
+
+          <!-- Warm Glowing Lantern Halo behind Glass -->
+          <circle cx="70" cy="156" r="46" fill="url(#lampGlassGrad)" opacity=".32"/>
+
+          <!-- Faceted Warm Glass Lantern Body -->
+          <path d="M43 128 L38 176 L70 192 L102 176 L97 128 Z" fill="url(#lampGlassGrad)" stroke="url(#brassGrad)" stroke-width="2"/>
+          <!-- Delicate Arched Moroccan Filigree Window Ribs -->
+          <path d="M54 128 L52 182 M86 128 L88 182" stroke="url(#brassGrad)" stroke-width="1.5" opacity=".85"/>
+          <path d="M53 154 C53 140 62 134 70 131 C78 134 87 140 87 154 V178 H53 Z" stroke="url(#brassGrad)" stroke-width="1.4" opacity=".82"/>
+          <path d="M41 154 C44 143 49 138 53 136 M99 154 C96 143 91 138 87 136" stroke="url(#brassGrad)" stroke-width="1.15" opacity=".75"/>
+
+          <!-- Inner Flickering Candle / Warm Filament Flame -->
+          <g class="lamp-flame">
+            <path d="M70 144 C76 153 77 163 70 169 C63 163 64 153 70 144 Z" fill="#FFFDF6"/>
+            <path d="M70 150 C73.5 156 74 162 70 166 C66 162 66.5 156 70 150 Z" fill="#FFE082"/>
+          </g>
+
+          <!-- Bottom Brass Cup & Hanging Finial Tassel -->
+          <path d="M38 176 H102 L94 185 L70 196 L46 185 Z" fill="url(#brassGrad)"/>
+          <line x1="70" y1="196" x2="70" y2="210" stroke="url(#brassGrad)" stroke-width="1.8"/>
+          <circle cx="70" cy="211" r="3.6" fill="url(#brassGrad)"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="side-leaf s-right" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
 
     <h2 class="reveal" data-t="dateTitle"></h2>
     <p class="date-big reveal zoom" id="d-text" style="--d:.1s"></p>
     <p class="time reveal" data-t="time" style="--d:.18s"></p>
 
-    <!-- Live 4-Unit Countdown Grid -->
+    <!-- Live 4-Unit Countdown Grid (Illuminated Dynamically by the Swinging Lamp) -->
     <div id="countdown-wrap" class="reveal zoom" style="--d:.26s" aria-live="polite">
       <div class="countdown-grid" id="cd-grid">
-        <div class="cd-box"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl" data-t="lblDays"></span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl" data-t="lblHours"></span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl" data-t="lblMins"></span></div>
-        <div class="cd-box"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl" data-t="lblSecs"></span></div>
+        <div class="cd-box" data-cd-idx="0"><span class="cd-num" id="cd-d">00</span><span class="cd-lbl" data-t="lblDays"></span></div>
+        <div class="cd-box" data-cd-idx="1"><span class="cd-num" id="cd-h">00</span><span class="cd-lbl" data-t="lblHours"></span></div>
+        <div class="cd-box" data-cd-idx="2"><span class="cd-num" id="cd-m">00</span><span class="cd-lbl" data-t="lblMins"></span></div>
+        <div class="cd-box" data-cd-idx="3"><span class="cd-num" id="cd-s">00</span><span class="cd-lbl" data-t="lblSecs"></span></div>
       </div>
       <span class="count-msg" id="cd-msg" hidden></span>
     </div>
   </section>
 
   <!-- ========================================================================
-       VENUE SECTION (Ornate Arch, Pulsing Map Pin, Maps & Add to Calendar)
+       VENUE SECTION (Ornate Arch, Olive Sprigs, Pulsing Map Pin & Calendar)
        ======================================================================== -->
   <section class="block" id="place">
+    <div class="side-leaf s-left" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
+    <div class="side-leaf s-right" aria-hidden="true"><svg viewBox="0 0 240 240"><use href="#botanical-tendril"/></svg></div>
+
     <div class="sep reveal" data-sep>
       <i></i><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#divider-crest"/></svg><i></i>
     </div>
@@ -1147,15 +1623,30 @@ footer .foot-bloom{width:60px;height:60px;margin:0 auto 1rem;display:block}
       <svg class="corner-orn c-bl" aria-hidden="true"><use href="#filigree-corner"/></svg>
       <svg class="corner-orn c-br" aria-hidden="true"><use href="#filigree-corner"/></svg>
 
-      <!-- Custom Ornate Pointed Arch & Animated Map Pin SVG -->
-      <svg class="sec-icon-wide reveal zoom" viewBox="0 0 120 110" fill="none" aria-hidden="true">
-        <path d="M22 98 V50 C22 26 42 18 60 8 C78 18 98 26 98 50 V98" stroke="var(--gold)" stroke-width="1.8"/>
-        <path d="M30 98 V52 C30 33 46 25 60 17 C74 25 90 33 90 52 V98" stroke="var(--line)" stroke-width="1.2"/>
-        <line x1="16" y1="98" x2="104" y2="98" stroke="var(--gold)" stroke-width="1.5"/>
-        <circle class="radar-ring" cx="60" cy="60" r="12" stroke="var(--rose)" stroke-width="1.6"/>
-        <circle class="radar-ring r2" cx="60" cy="60" r="12" stroke="var(--gold)" stroke-width="1.3"/>
-        <path d="M60 40 C51 40 44 47 44 56 C44 68 60 84 60 84 C60 84 76 68 76 56 C76 47 69 40 60 40 Z" fill="var(--sage-d)"/>
-        <circle cx="60" cy="56" r="5.5" fill="var(--card)"/>
+      <!-- Custom Ornate Pointed Arch, Flanking Olive Sprigs & Animated Map Pin SVG -->
+      <svg class="sec-icon-wide reveal zoom" viewBox="0 0 140 112" fill="none" aria-hidden="true">
+        <path d="M32 100 V50 C32 26 52 18 70 8 C88 18 108 26 108 50 V100" stroke="var(--gold)" stroke-width="1.8"/>
+        <path d="M40 100 V52 C40 33 56 25 70 17 C84 25 100 33 100 52 V100" stroke="var(--line)" stroke-width="1.2"/>
+        <line x1="16" y1="100" x2="124" y2="100" stroke="var(--gold)" stroke-width="1.5"/>
+        <!-- Miniature flanking botanical sprigs -->
+        <path d="M24 100 C18 84 18 70 25 56" stroke="var(--sage)" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="18" cy="76" rx="3.2" ry="6.5" transform="rotate(-32 18 76)" fill="var(--sage)" opacity=".75"/>
+        <ellipse cx="26" cy="68" rx="3" ry="6" transform="rotate(28 26 68)" fill="var(--sage)" opacity=".75"/>
+        <path d="M116 100 C122 84 122 70 115 56" stroke="var(--sage)" stroke-width="1.3" stroke-linecap="round"/>
+        <ellipse cx="122" cy="76" rx="3.2" ry="6.5" transform="rotate(32 122 76)" fill="var(--sage)" opacity=".75"/>
+        <ellipse cx="114" cy="68" rx="3" ry="6" transform="rotate(-28 114 68)" fill="var(--sage)" opacity=".75"/>
+        <!-- Twinkling crown stars -->
+        <g class="sparkle-twinkle" fill="var(--gold)">
+          <path d="M34 18 L35.2 21.8 L39 23 L35.2 24.2 L34 28 L32.8 24.2 L29 23 L32.8 21.8 Z"/>
+        </g>
+        <g class="sparkle-twinkle d2" fill="var(--gold-l)">
+          <path d="M106 18 L107.2 21.8 L111 23 L107.2 24.2 L106 28 L104.8 24.2 L101 23 L104.8 21.8 Z"/>
+        </g>
+        <!-- Pulsing Map Pin -->
+        <circle class="radar-ring" cx="70" cy="61" r="12" stroke="var(--rose)" stroke-width="1.6"/>
+        <circle class="radar-ring r2" cx="70" cy="61" r="12" stroke="var(--gold)" stroke-width="1.3"/>
+        <path d="M70 41 C61 41 54 48 54 57 C54 69 70 85 70 85 C70 85 86 69 86 57 C86 48 79 41 70 41 Z" fill="var(--sage-d)"/>
+        <circle cx="70" cy="57" r="5.5" fill="var(--card)"/>
       </svg>
 
       <h2 class="reveal" data-t="placeTitle"></h2>
@@ -1177,7 +1668,23 @@ footer .foot-bloom{width:60px;height:60px;margin:0 auto 1rem;display:block}
 </main>
 
 <footer>
-  <svg class="foot-bloom reveal zoom" viewBox="0 0 120 120" aria-hidden="true"><use href="#rose-bloom"/></svg>
+  <!-- Ornate Botanical Laurel & Rose Crest -->
+  <svg class="foot-wreath reveal zoom" viewBox="0 0 240 84" fill="none" aria-hidden="true">
+    <path d="M22 46 C46 58 76 58 98 44" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"/>
+    <path d="M218 46 C194 58 164 58 142 44" stroke="var(--gold)" stroke-width="1.3" stroke-linecap="round"/>
+    <g fill="var(--sage)" opacity=".72">
+      <ellipse cx="44" cy="48" rx="4" ry="10" transform="rotate(-64 44 48)"/>
+      <ellipse cx="64" cy="52" rx="4" ry="10" transform="rotate(-72 64 52)"/>
+      <ellipse cx="82" cy="50" rx="3.5" ry="9" transform="rotate(-60 82 50)"/>
+      <ellipse cx="196" cy="48" rx="4" ry="10" transform="rotate(64 196 48)"/>
+      <ellipse cx="176" cy="52" rx="4" ry="10" transform="rotate(72 176 52)"/>
+      <ellipse cx="158" cy="50" rx="3.5" ry="9" transform="rotate(60 158 50)"/>
+    </g>
+    <g fill="var(--gold-l)">
+      <circle cx="22" cy="46" r="2.4"/><circle cx="218" cy="46" r="2.4"/>
+    </g>
+    <use href="#rose-bloom" x="86" y="8" width="68" height="68"/>
+  </svg>
   <span class="reveal" data-t="foot" style="--d:.12s;display:inline-block;max-width:30rem"></span>
   <div class="celebrate-wrap reveal" style="--d:.22s">
     <button type="button" class="btn-petals" id="celebrate-btn">
@@ -1219,6 +1726,8 @@ const TEXT = {
     openBtn: "Open Invitation",
     welcome: "It is with great pleasure that we invite you to celebrate our union",
     details: "Scroll for details",
+    letterFrom: "A special note for you",
+    letterBtn: "Tap to open the letter",
     coupleTitle: "The bride and groom",
     and: "and",
     join: " & ",
@@ -1243,6 +1752,8 @@ const TEXT = {
     openBtn: "Ouvrir l'invitation",
     welcome: "C'est avec un immense plaisir que nous vous invitons à célébrer notre union",
     details: "Découvrir les détails",
+    letterFrom: "Un mot spécial pour vous",
+    letterBtn: "Cliquez pour ouvrir la lettre",
     coupleTitle: "Les mariés",
     and: "et",
     join: " & ",
@@ -1267,6 +1778,8 @@ const TEXT = {
     openBtn: "افتح الدعوة",
     welcome: "يسعدنا كثيرًا أن ندعوكم للاحتفال معنا بزفافنا",
     details: "مرر للأسفل للتفاصيل",
+    letterFrom: "رسالة خاصة لكم",
+    letterBtn: "اضغط لفتح الرسالة",
     coupleTitle: "العروسان",
     and: "و",
     join: " و ",
@@ -1314,6 +1827,7 @@ const TEXT = {
     if ($("n1")) $("n1").textContent = n[0];
     if ($("n2")) $("n2").textContent = n[1];
     if ($("bud-monogram")) $("bud-monogram").textContent = t.monogram;
+    if ($("env-monogram")) $("env-monogram").textContent = t.monogram;
 
     document.querySelectorAll("[data-t]").forEach(el => {
       const key = el.dataset.t;
@@ -1549,7 +2063,53 @@ const TEXT = {
       }
       ctx.restore();
     }
+    updateLampSwing(performance.now());
     requestAnimationFrame(tickParticles);
+  }
+
+  /* ------------------------------------------------------------------------
+     4B. OSCILLATING PENDANT LAMP & LIVE COUNTDOWN ILLUMINATION
+     ------------------------------------------------------------------------ */
+  const dateSection = $("date");
+  const lampPendulum = $("lamp-pendulum");
+  const lampBtn = $("lamp-btn");
+  const cdBoxes = document.querySelectorAll(".cd-box");
+  let lampBoost = 0;
+
+  function updateLampSwing(now){
+    if (!lampPendulum || !dateSection) return;
+    if (reduceMotion) {
+      dateSection.style.setProperty("--light-x", "50%");
+      cdBoxes.forEach(b => b.style.setProperty("--lit", "0.55"));
+      return;
+    }
+
+    // Gentle pendulum sway + smooth decaying tap impulse
+    lampBoost *= 0.986;
+    if (lampBoost < 0.02) lampBoost = 0;
+    const deg = Math.sin(now * 0.00125) * 6.4 + Math.sin(now * 0.0025) * lampBoost;
+    lampPendulum.style.transform = "translateX(-50%) rotate(" + deg.toFixed(2) + "deg)";
+
+    // Positive clockwise rotation swings the hanging lamp & beam to the LEFT
+    const lightPct = Math.max(8, Math.min(92, 50 - deg * 5.4));
+    dateSection.style.setProperty("--light-x", lightPct.toFixed(2) + "%");
+
+    // Illuminate each of the 4 countdown cards in real time as the warm beam passes over
+    const isRTL = root.dir === "rtl";
+    const centers = isRTL ? [84, 61, 39, 16] : [16, 39, 61, 84];
+    cdBoxes.forEach((box, idx) => {
+      const dist = Math.abs(lightPct - centers[idx]);
+      const lit = Math.max(0, 1 - dist / 48);
+      box.style.setProperty("--lit", (lit * lit).toFixed(3));
+    });
+  }
+
+  if (lampBtn) {
+    lampBtn.addEventListener("click", e => {
+      lampBoost = Math.min(lampBoost + 5.5, 9.5);
+      const r = e.currentTarget.getBoundingClientRect();
+      burstPetals(r.left + r.width / 2, r.top + r.height * .72, 24);
+    });
   }
 
   if (!reduceMotion && ctx) {
@@ -1557,10 +2117,12 @@ const TEXT = {
     spawnAmbient();
     window.addEventListener("resize", resizeCanvas);
     requestAnimationFrame(tickParticles);
+  } else {
+    updateLampSwing(0);
   }
 
   /* ------------------------------------------------------------------------
-     5. BLOOMING FLOWER COVER OPENING & CELEBRATE TRIGGERS
+     5. BLOOMING FLOWER COVER, 3D LETTER ENVELOPE & CELEBRATE TRIGGERS
      ------------------------------------------------------------------------ */
   const cover = $("cover");
   function openInvitation(){
@@ -1586,6 +2148,46 @@ const TEXT = {
   }
 
   if ($("open-btn")) $("open-btn").addEventListener("click", openInvitation);
+
+  /* Interactive 3D Envelope for "The bride and groom" */
+  const envStage = $("env-stage");
+  const envelope = $("envelope");
+  function openLetter(){
+    if (!envStage || !envelope || envStage.classList.contains("is-opening")) return;
+
+    envelope.setAttribute("aria-expanded", "true");
+    envStage.classList.add("is-opening");
+
+    // Burst golden sparkles & rose petals from the wax seal
+    const seal = $("env-seal") || envelope;
+    const r = seal.getBoundingClientRect();
+    burstPetals(r.left + r.width / 2, r.top + r.height / 2, 34);
+
+    if (reduceMotion) {
+      envStage.classList.add("is-rising", "is-extracted");
+      return;
+    }
+
+    // Phase 2: Slide the invitation card UP out of the opened envelope pocket
+    setTimeout(() => {
+      envStage.classList.add("is-rising");
+    }, 340);
+
+    // Phase 3: Bring the full letter forward & stagger-reveal the couple names
+    setTimeout(() => {
+      envStage.classList.add("is-extracted");
+    }, 780);
+  }
+
+  if (envelope) {
+    envelope.addEventListener("click", openLetter);
+    envelope.addEventListener("keydown", e => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLetter();
+      }
+    });
+  }
 
   if ($("hero-crest")) {
     $("hero-crest").addEventListener("click", e => {
